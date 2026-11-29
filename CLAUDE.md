@@ -28,6 +28,7 @@
 | `photo/<作品名>/` | 生成した画像の元ファイル（Remotion は `public/photo/` 側のコピーを使う） | テキストのみ |
 | `font/` | フォントの元ファイル（Remotion 用は `public/fonts/`） | テキストのみ |
 | `scripts/` | 音声処理・レンダー・検証用の Python / Node スクリプト | ○ |
+| `tools/` | ブラウザで開くだけで使う単体ツール（`flow-mv-cutter.html`：Google Flow 用のカット割り・プロンプト作成） | ○ |
 | `channel-art/` | チャンネルのバナー・アイコン | − |
 | `out/` | レンダーの一時出力。完成したら `mv/<作品>/` へ移す。いつ消してもよい | × |
 

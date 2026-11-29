@@ -184,6 +184,36 @@ input[type=range]{accent-color:var(--accent);width:150px}
 .pblock.img .pblock-h{background:rgba(255,181,71,.05)}
 .lang-tag{font-size:10px;font-weight:800;padding:0 6px;border-radius:5px;background:var(--panel3);color:var(--muted);letter-spacing:.05em}
 .notes{font-size:12px;color:var(--warn)}
+.plan{background:linear-gradient(135deg,rgba(143,125,255,.11),rgba(55,213,207,.06));border:1px solid rgba(143,125,255,.32);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.plan-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.plan-name{font-size:16px}
+.plan-log{font-size:15px;font-weight:600;line-height:1.6}
+.plan-log.en{font-size:12.5px;font-weight:400;color:var(--muted);margin-bottom:4px}
+.plan-rules{margin:6px 0 10px;padding-left:18px;color:var(--muted);font-size:12.5px}
+.plan-motif{font-size:12.5px;color:var(--muted);margin-top:4px}
+.plan-motif b{color:var(--text)}
+.cscript{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cs{flex:0 0 auto;width:150px;background:#0f1117;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.cs .sw{display:flex;height:16px;border-radius:5px;overflow:hidden;margin-bottom:5px}
+.cs .sw i{flex:1}
+.cs-l{font-size:11px;font-weight:700}
+.cs-c{font-size:11px;color:var(--muted);line-height:1.4}
+.dirs{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.dirs b{display:inline-block;min-width:58px;color:var(--text);font-weight:600}
+.swi{display:inline-flex;gap:2px;margin-right:6px;vertical-align:-2px}
+.swi i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.uses{display:flex;flex-direction:column;gap:1px;font-size:12px;font-variant-numeric:tabular-nums;background:#0f1117;border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.uses small{color:var(--dim)}
+.noimg{width:54px;height:36px;border-radius:6px;border:1px dashed var(--warn);display:grid;place-items:center;color:var(--warn);font-size:11px;flex:none}
+.ai-steps{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:13px}
+.ai-steps li{margin:3px 0}
+.ai-steps b{color:var(--text)}
+.ai-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#aiStatus{white-space:pre-line}
+#aiStatus.err{color:#ff8a8a}
+#aiStatus.ok{color:var(--ok)}
+.gen-item select.in{width:auto;min-width:220px}
+#conceptDesc{max-width:300px}
 
 details.howto{background:rgba(143,125,255,.06);border:1px solid rgba(143,125,255,.25);border-radius:12px;padding:10px 16px;margin-bottom:16px}
 details.howto summary{cursor:pointer;font-weight:700;font-size:13px;color:#d3cbff}
@@ -217,7 +247,8 @@ kbd{font-size:11px;background:var(--panel3);border:1px solid var(--line2);border
       <li><b>元画像を登録</b>して役割（キャラ／背景／シーン…）を付ける … 登録した画像が最優先でカットに割り当てられます。</li>
       <li><b>カット割りを生成</b> → 各プロンプトの「コピー」で Flow に貼る。<br>
         「開始フレーム」= Flow の<b>フレームから動画（Frames to Video）</b>に画像を入れる／「素材」= <b>素材から動画（Ingredients to Video）</b>に画像を入れる。<br>
-        Flow は1回8秒で生成されるので、編集ソフトでタイムコード通りにトリムして並べます。</li>
+        Flow は1回8秒で生成されるので、編集ソフトでタイムコード通りにトリムして並べます（「編集タイムラインCSV」がその並べ順です）。</li>
+      <li><b>本気の演出にしたいとき</b> … 「演出コンセプト」で監督モードを選ぶか、⑦の<b>監督AI</b>に依頼文を渡して、返ってきた演出をそのまま取り込みます。</li>
     </ol>
   </details>
 
@@ -261,6 +292,8 @@ kbd{font-size:11px;background:var(--panel3);border:1px solid var(--line2);border
       <label class="field" for="styleEn">英語での指定（任意・入れると英語プロンプトはこちらを優先）</label>
       <input class="in" id="styleEn" placeholder="e.g. modern anime style, neon-lit night city, wet reflective streets">
       <div class="chips" id="styleTags"></div>
+      <label class="field" for="motif">キーモチーフ（任意・MV全体で何度も登場させる物）</label>
+      <input class="in" id="motif" placeholder="例）赤い傘、古い写真、光る欠片（空欄なら歌詞から自動で選びます）">
     </section>
   </div>
 
@@ -302,6 +335,13 @@ kbd{font-size:11px;background:var(--panel3);border:1px solid var(--line2);border
   <section class="card">
     <div class="card-h"><span class="step">6</span><h2>カット割りを作る</h2></div>
     <div class="gen-grid">
+      <div class="gen-item"><span>演出コンセプト（監督モード）</span>
+        <select class="in sm" id="concept"></select>
+        <span class="hint" id="conceptDesc"></span>
+      </div>
+      <div class="gen-item"><span>速いカット（1〜2小節で切り替え）</span>
+        <div class="seg" id="segQuick"><button data-v="off">なし</button><button data-v="chorus" class="on">サビ</button><button data-v="high">盛り上がり全部</button></div>
+      </div>
       <div class="gen-item"><span>画面比率</span>
         <div class="seg" id="segAspect"><button data-v="16:9" class="on">16:9 横</button><button data-v="9:16">9:16 縦</button></div>
       </div>
@@ -325,10 +365,26 @@ kbd{font-size:11px;background:var(--panel3);border:1px solid var(--line2);border
     </div>
   </section>
 
+  <!-- 7 監督AI -->
+  <section class="card" id="cardAi">
+    <div class="card-h"><span class="step">7</span><h2>🎬 監督AIに演出を任せる</h2><span class="hint">APIキー不要。Gemini / Claude / ChatGPT とコピペで往復します</span></div>
+    <ol class="ai-steps">
+      <li><b>依頼文をコピー</b> … 曲の解析結果・構成・歌詞・元画像の一覧・Flow の制約をまとめた「監督への依頼文」を作ります。</li>
+      <li><b>AIに貼って送る</b> … Gemini なら曲ファイルと元画像も一緒に添付すると、実際に聴いて・見て演出してくれます。</li>
+      <li><b>返ってきた答えを下に貼って「取り込む」</b> … コンセプト・カラースクリプト・カット割り・Flow 用プロンプトがこの画面に並びます。</li>
+    </ol>
+    <div class="ai-row"><button class="btn primary" id="btnAiCopy">① 依頼文を作ってコピー</button><button class="btn sm ghost" id="btnAiShow">依頼文を表示</button></div>
+    <textarea class="in hidden" id="aiPrompt" rows="12" readonly></textarea>
+    <label class="field" for="aiReply">③ AIの返答を貼り付け（```json 〜 ``` ごとそのままでOK）</label>
+    <textarea class="in" id="aiReply" rows="6" placeholder='{ "title": "...", "concept": {...}, "color_script": [...], "cuts": [...] }'></textarea>
+    <div class="ai-row"><button class="btn primary" id="btnAiImport">取り込む</button><span id="aiStatus" class="small"></span></div>
+  </section>
+
   <!-- 出力 -->
   <section class="card hidden" id="output">
     <div class="card-h"><span class="step">✓</span><h2>カット割り表 &amp; Flow 用プロンプト</h2></div>
     <div class="stale hidden" id="stale">入力が変わりました。表に反映するには再生成してください <button class="btn sm" id="btnRegen">再生成</button></div>
+    <div class="plan hidden" id="plan"></div>
     <div class="out-head">
       <div class="chips" id="outSummary" style="margin:0"></div>
       <div class="spacer"></div>
@@ -336,6 +392,7 @@ kbd{font-size:11px;background:var(--panel3);border:1px solid var(--line2);border
       <button class="btn sm" id="btnCopyAllImage">画像生成プロンプトを全部コピー</button>
       <button class="btn sm" id="btnCsv">CSV保存</button>
       <button class="btn sm" id="btnTxt">テキスト保存</button>
+      <button class="btn sm" id="btnEdl" title="編集ソフトで並べる順番（速いカットの使い回しも含む）">編集タイムラインCSV</button>
     </div>
     <div id="cuts"></div>
   </section>
@@ -651,13 +708,176 @@ const LIGHT = {
 };
 
 /* ============================================================
+   監督モード：ショットサイズ・役割・演出コンセプト
+   ============================================================ */
+const SIZES=[['extreme wide shot','超ロング（全景）'],['wide shot','ロング（引き）'],['medium shot','ミディアム'],['medium close-up','バストショット'],['close-up','クローズアップ'],['extreme close-up detail insert','ディテールの超寄り']];
+const SIZE_SEQ={intro:[0,1,0,1],verse:[1,2,3,2,4,3],pre:[2,3,4,4],chorus:[1,4,2,5,0,3],quiet:[4,5,3],bridge:[3,1,4,2],interlude:[5,0,5,1],outro:[2,1,0,0]};
+const ROLE={
+  perf:    {jp:'歌唱',    enL:'Performance shot: the character sings to the camera.', jpL:'歌唱カット：キャラクターがカメラに向かって歌う。'},
+  drama:   {jp:'ドラマ',  enL:'', jpL:''},
+  memory:  {jp:'回想',    enL:'Memory sequence: warm, hazy and slightly overexposed with soft halation and film grain, as if remembered.', jpL:'回想カット：暖色でかすみがかった、少し白飛びしたやわらかいフィルム調。'},
+  abstract:{jp:'イメージ', enL:'Abstract insert: graphic close-up details of light, texture and the key motif.', jpL:'イメージカット：光・質感・キーモチーフのグラフィカルな寄り。'},
+  scenery: {jp:'情景',    enL:'Establishing scenery shot that shows the world of the video.', jpL:'情景カット：MVの世界観を見せる。'},
+};
+const ACT_PERF={
+  low:[['sings softly to the camera with natural lip movements, eyes half-closed','カメラに向かってやさしく歌う（自然な口の動き、伏し目がち）']],
+  mid:[['sings to the camera with natural lip movements, moving to the rhythm','リズムに乗りながらカメラに向かって歌う（自然な口の動き）']],
+  high:[['sings powerfully straight into the camera with natural lip movements and bold gestures','カメラをまっすぐ見て力強く歌い上げる（自然な口の動き、大きな身振り）']],
+};
+const pal=(jp,en,hex)=>({jp,en,hex});
+const BY_POS=(stops)=>(t,pos)=>{ for(const [p,c] of stops) if(pos<p) return c; return stops[stops.length-1][1]; };
+const PERF_COLORS={
+  intro:pal('静かな群青','muted indigo dusk',['#1d2b53','#3b4a7a','#a3b1d6']),
+  verse:pal('くすんだ青緑とグレー','cool teal and soft grey',['#2a6f73','#7fa7a8','#d5dfe0']),
+  pre:pal('青緑からマゼンタへ','teal shifting toward magenta',['#2a6f73','#9b5de5','#f15bb5']),
+  chorus:pal('鮮やかなマゼンタと金色','vivid magenta and warm gold',['#f15bb5','#fee440','#ff8c42']),
+  quiet:pal('青いモノトーンに暖色を一点','monochrome blue with a single warm accent',['#1b263b','#778da9','#ffb703']),
+  bridge:pal('彩度を落として赤を一点','desaturated tones with one red accent',['#4a4e69','#9a8c98','#e63946']),
+  interlude:pal('ネオンのシアンとバイオレット','saturated neon cyan and violet',['#00f5d4','#7b2cbf','#14102b']),
+  outro:pal('夜明けの淡いピンクと水色','soft dawn pink and pale blue',['#ffc8dd','#bde0fe','#fefae0']),
+};
+const CONCEPTS={
+  perf:{jp:'歌唱×ドラマ', desc:'サビは歌唱、Aメロ・Bメロは物語。王道のアーティストMV', motif:['光る欠片','a glowing shard of light'],
+    log:m=>[`歌う主人公と「${m[0]}」をめぐる小さな物語が交互に進み、サビで二つが重なる`,`A singing protagonist intercut with a small story around ${m[1]}; the two threads merge in every chorus`],
+    rules:['サビは歌唱カットとドラマを交互に','Aメロ・Bメロで物語を進める','キーモチーフは冒頭・各サビ頭・Cメロ・ラストに登場','ラストは冒頭と同じ構図で締める'],
+    roles:{intro:'scenery',verse:'drama',pre:'drama',chorus:['perf','drama','perf','abstract'],quiet:'perf',bridge:'drama',interlude:'abstract',outro:'scenery'},
+    beats:{intro:['世界と、ひとりの主人公を見せる','reveal the world and the protagonist alone'],verse:['日常の中の小さな違和感。何かを探している','everyday life with a quiet sense that something is missing'],pre:['決意が芽生え、動き出す','a decision forms and the protagonist starts to move'],chorus:['感情の解放。歌と物語が重なる','emotional release as song and story collide'],quiet:['すべてが止まり、本音がこぼれる','everything stops and the true feeling slips out'],bridge:['過去と向き合う転換点','a turning point, facing the past'],interlude:['世界が音に合わせて変わっていく','the world transforms with the music'],outro:['変わった主人公が最初の場所に立つ','the changed protagonist stands where it all began']},
+    color:t=>PERF_COLORS[t]},
+  night:{jp:'一夜の物語', desc:'夕暮れ→真夜中→夜明け。時間の流れで色が変わる', motif:['月','the moon'],
+    log:m=>[`夕暮れから夜明けまでの一夜。「${m[0]}」に見守られながら、主人公の気持ちが変わっていく`,`One night from dusk to dawn; under ${m[1]}, the protagonist's feelings slowly change`],
+    rules:['曲の進行＝時間の進行。色は夕焼け→ブルーアワー→ネオン→深夜→夜明け','サビは真夜中の高揚','キーモチーフ（空にあるもの）を何度も映す','ラストは夜明けの光で冒頭と同じ場所に戻る'],
+    roles:{intro:'scenery',verse:'drama',pre:'drama',chorus:['perf','drama','abstract'],quiet:'perf',bridge:'drama',interlude:'abstract',outro:'scenery'},
+    beats:{intro:['夕暮れ、一日の終わり','dusk, the end of a day'],verse:['夜の街へ出ていく','heading out into the night city'],pre:['夜が深まり、心がざわつく','the night deepens and the heart stirs'],chorus:['真夜中の高揚','the euphoria of midnight'],quiet:['深夜、ひとりきりの静けさ','late at night, alone in the silence'],bridge:['夜明け前のいちばん暗い時間','the darkest hour before dawn'],interlude:['街の光が音に合わせて踊る','city lights dancing to the music'],outro:['夜明けの光に包まれる','wrapped in the first light of dawn']},
+    color:BY_POS([[0.18,pal('夕焼けのオレンジと紫','sunset orange and violet',['#ff9a5a','#b25bb0','#3a2a6b'])],[0.4,pal('ブルーアワーの青と街灯の橙','blue-hour blue with amber streetlights',['#2b4f9e','#6a7fd1','#f2b880'])],[0.75,pal('ネオンのマゼンタとシアン、深い黒','neon magenta and cyan over deep black',['#ff3fa4','#2de2e6','#14102b'])],[0.9,pal('深夜の藍と月光','late-night indigo and moonlight',['#1b2245','#4b5fa8','#c9d3ff'])],[1.01,pal('夜明けの淡い桃色と水色','pale dawn pink and sky blue',['#ffd6a5','#ffb4c2','#a8d8ff'])]])},
+  memory:{jp:'記憶と現在', desc:'冷たい「今」と温かい「回想」が交互に。切ない曲向き', motif:['古い写真','an old photograph'],
+    log:m=>[`色を失った「今」と、温かい記憶が交互に現れる。「${m[0]}」が二つの時間をつなぐ`,`A colorless present intercut with warm memories; ${m[1]} links the two timelines`],
+    rules:['現在＝くすんだ寒色・シャープ、回想＝暖色・フィルムの粒子・白飛び','Bメロとサビで記憶がフラッシュバックする','落ちサビはいちばん大切な記憶','ラストで現在に少しだけ暖色が戻る'],
+    roles:{intro:'scenery',verse:'drama',pre:['drama','memory'],chorus:['perf','memory','drama','memory'],quiet:'memory',bridge:['memory','drama'],interlude:'memory',outro:'drama'},
+    beats:{intro:['今の主人公、何かが欠けている','the present: something is missing'],verse:['現在：ひとりきりの日常','the present: an everyday life alone'],pre:['記憶の断片がよみがえる','fragments of memory resurface'],chorus:['現在と記憶が交錯する','present and memory collide'],quiet:['いちばん大切な記憶','the most precious memory'],bridge:['記憶を受け入れる','accepting the memory'],interlude:['記憶の中の風景','a landscape from memory'],outro:['前を向く現在','the present, facing forward']},
+    color:(t,pos,role)=> role==='memory' ? pal('琥珀色とやわらかな桃色（フィルム調）','amber and soft peach with film grain',['#f6bd60','#f28482','#fff1d6'])
+      : t==='outro' ? pal('寒色に暖色が戻りはじめる','cool tones with warmth returning',['#86a3b8','#f6bd60','#fdf0d5'])
+      : t==='chorus' ? pal('青緑とオレンジの対比','teal and orange contrast',['#1f7a8c','#f4a261','#e9f5f9'])
+      : pal('くすんだ青緑と灰色','desaturated teal and grey',['#2f4858','#86a3b8','#d9e2ea'])},
+  journey:{jp:'旅・移動', desc:'ずっと前へ進み続ける。疾走感のある曲向き', motif:['切符','a train ticket'],
+    log:m=>[`閉じた街から、まだ見ぬ地平線へ。「${m[0]}」を手に、主人公は止まらずに進み続ける`,`From a closed-in city toward an unseen horizon; holding ${m[1]}, the protagonist never stops moving`],
+    rules:['カメラも被写体も基本は前へ動き続ける','曲が進むほど景色が開け、色が明るくなる','サビは開けた景色へ飛び出す','落ちサビだけ立ち止まって振り返る'],
+    roles:{intro:'scenery',verse:'drama',pre:'drama',chorus:['perf','scenery','drama'],quiet:'perf',bridge:'drama',interlude:'scenery',outro:'scenery'},
+    beats:{intro:['出発前の閉じた世界','a closed-in world before departure'],verse:['動き出す。窓の外を景色が流れる','setting off as scenery streams past the window'],pre:['加速し、境界を越える','accelerating across a border'],chorus:['開けた景色へ飛び出す','bursting out into a wide open landscape'],quiet:['立ち止まり、来た道を振り返る','stopping to look back at the road behind'],bridge:['迷い道','a winding, uncertain path'],interlude:['流れ去る風景','landscapes rushing by'],outro:['地平線の先へ','on toward the horizon']},
+    color:BY_POS([[0.3,pal('灰色の街','grey, muted city tones',['#5c677d','#979dac','#33415c'])],[0.7,pal('開けた空の青と白','open sky blue and white',['#4ea8de','#90e0ef','#ffffff'])],[1.01,pal('地平線の金色','golden horizon light',['#ffb703','#fb8500','#ffe8a3'])]])},
+  loop:{jp:'ループ構造', desc:'冒頭とラストが同じ構図。何度も見たくなるMV', motif:['時計','a clock'],
+    log:m=>[`同じ一日が何度も繰り返される。「${m[0]}」の変化だけが、ループの出口を示している`,`The same day repeats again and again; only a change in ${m[1]} hints at the way out`],
+    rules:['冒頭とラストはまったく同じ構図（ラストだけ一点違う）','Aメロは毎回同じ構図・同じ動きで繰り返す','サビごとに色が一段ずつ強くなる','キーモチーフの状態が少しずつ変わる'],
+    roles:{intro:'scenery',verse:'drama',pre:'drama',chorus:['perf','abstract','drama'],quiet:'perf',bridge:'drama',interlude:'abstract',outro:'scenery'},
+    beats:{intro:['すべての始まりの構図','the opening composition where everything begins'],verse:['同じ一日が繰り返される','the same day repeating'],pre:['小さな変化に気づく','noticing a small change'],chorus:['ループを破ろうとする','trying to break the loop'],quiet:['同じ瞬間に戻ってしまう','falling back into the same moment'],bridge:['ループの外側が見える','glimpsing the world outside the loop'],interlude:['時間が巻き戻る','time rewinding'],outro:['冒頭と同じ構図、ただ一つだけ違う','the opening composition again, with one thing different']},
+    color:t=> (t==='intro'||t==='outro') ? pal('くすんだ紫と砂色（冒頭とラストで同じ）','dusty violet and sand, identical at start and end',['#22223b','#4a4e69','#c9ada7']) : PERF_COLORS[t]},
+  visual:{jp:'ビジュアル重視', desc:'物語より映像美とリズム。EDM・インスト向き', motif:['光の輪','a ring of light'],
+    log:m=>[`物語ではなく、形・光・色のリズムで曲そのものを可視化する。「${m[0]}」が全編の軸になる`,`Not a story but a visualization of the song itself through shape, light and color; ${m[1]} anchors every section`],
+    rules:['カットはビートと完全に同期','グラフィカルな構図と強い色のコントラスト','キーモチーフの形を繰り返し使う','サビだけ人物（歌唱）を入れて温度を上げる'],
+    roles:{intro:'abstract',verse:['abstract','perf'],pre:'abstract',chorus:['perf','abstract','abstract'],quiet:'perf',bridge:'abstract',interlude:'abstract',outro:'abstract'},
+    beats:{intro:['形と光が生まれる','shapes and light are born'],verse:['リズムに合わせて形が増える','shapes multiply with the rhythm'],pre:['すべてが一点に集まる','everything converges to one point'],chorus:['光と色の爆発','an explosion of light and color'],quiet:['余白と静けさ','negative space and silence'],bridge:['反転した世界','an inverted world'],interlude:['純粋なリズムの映像','pure rhythmic visuals'],outro:['光がほどけて消える','the light unravels and fades']},
+    color:t=>({intro:pal('深い紺','deep navy',['#0d1b2a','#1b263b','#415a77']),verse:pal('青と紫','electric blue and violet',['#3a0ca3','#4361ee','#4cc9f0']),pre:pal('紫からピンクへ','violet to hot pink',['#7209b7','#f72585','#4cc9f0']),chorus:pal('ホットピンクと黄色と白','hot pink, yellow and white',['#f72585','#ffd60a','#ffffff']),quiet:pal('黒と白に赤を一点','black and white with a single red accent',['#000000','#ffffff','#e63946']),bridge:pal('グレーと赤','grey with red',['#2b2d42','#8d99ae','#ef233c']),interlude:pal('ミントと青と黄','mint, blue and yellow',['#06d6a0','#118ab2','#ffd166']),outro:pal('紺とオレンジ','navy and orange',['#14213d','#fca311','#e5e5e5'])}[t])},
+};
+const CONCEPT_ORDER=['perf','night','memory','journey','loop','visual'];
+
+function resolveConcept(){
+  const sel=S.settings.concept||'auto';
+  if(sel!=='auto') return sel;
+  const t=($('#memo').value+' '+$('#style').value+' '+$('#styleEn').value).toLowerCase();
+  if(/懐かし|切な|せつな|記憶|思い出|回想|nostalg|memor|bittersweet/.test(t)) return 'memory';
+  if(/疾走|旅|ドライブ|driving|journey|road trip|列車|電車/.test(t)) return 'journey';
+  if(/edm|インスト|instrumental|テクノ|techno|ハウス|house|トランス|trance|visualizer/.test(t) || !S.sections.some(s=>s.lines.length)) return 'visual';
+  if(/夜|night|ネオン|neon|midnight|真夜中/.test(t)) return 'night';
+  return 'perf';
+}
+function keyMotif(cid){
+  const v=$('#motif').value.trim();
+  if(v){ const en=isAscii(v)? v : (extractTerms(v,[...MOTIF_DICT,...STYLE_DICT]).map(x=>x.en).join(', ')||v); return [v,en]; }
+  const cnt=new Map();
+  S.sections.forEach(s=>s.lines.forEach(l=>extractTerms(l.text,MOTIF_DICT).forEach(e=>cnt.set(e,(cnt.get(e)||0)+1))));
+  let best=null,bc=0; cnt.forEach((n,e)=>{ if(n>bc){bc=n;best=e;} });
+  if(best && bc>=2) return [best.jp,best.en];
+  return (CONCEPTS[cid]||CONCEPTS.perf).motif;
+}
+function useQuick(sec,se){
+  const q=S.settings.quick||'off'; if(q==='off') return false;
+  if(sec.type==='chorus') return true;
+  return q==='high' && se>=0.66 && sec.type!=='quiet';
+}
+function quickLen(){ const bar=barLen(); if(bar<1.2) return bar*2; if(bar>2.6) return bar/2; return bar; }
+function quickClips(sec,si,a,b){
+  const Lq=quickLen(), d=b-a;
+  const m=Math.max(2,Math.round(d/Lq));
+  const pts=[a]; for(let k=1;k<m;k++){ const raw=a+d*k/m, st=snapBeat(raw); pts.push(st>pts[k-1]+0.5 && st<b-0.5 ? st : raw); } pts.push(b);
+  const K=clamp(Math.ceil(d/7.5),2,6);
+  const clips=Array.from({length:K},(_,k)=>({sec,si,quick:true,letter:'ABCDEF'[k],qLen:Lq,uses:[],lines:[],j:k,n:K}));
+  for(let k=0;k<m;k++){
+    const cl=clips[k%K], len=pts[k+1]-pts[k];
+    let inP=cl.uses.reduce((x,u)=>x+(u.e-u.s),0); if(inP+len>8) inP=Math.max(0,(inP%Math.max(0.5,8-len)));
+    cl.uses.push({s:pts[k],e:pts[k+1],in:inP});
+  }
+  const timed=sec.lines.length && sec.lines.every(l=>l.t!=null);
+  sec.lines.forEach((l,j)=>{
+    let k; if(timed){ k=pts.findIndex((p,x)=>x<m && l.t>=p-0.25 && l.t<pts[x+1]-0.25); if(k<0) k=l.t<a?0:m-1; } else k=Math.min(m-1,Math.floor(j*m/sec.lines.length));
+    const cl=clips[k%K]; if(!cl.lines.includes(l.text)) cl.lines.push(l.text);
+  });
+  const se=meanE(a,b), rise=!!(S.audio && S.audio.rises.some(r=>r.t>=a-0.3 && r.t<b-0.5));
+  return clips.filter(c=>c.uses.length).map(c=>Object.assign(c,{start:c.uses[0].s,end:c.uses[c.uses.length-1].e,dur:c.uses.reduce((x,u)=>x+u.e-u.s,0),ce:se,rise:rise&&c.j===0}));
+}
+function transitionFor(c,prev){
+  if(c.quick) return `${c.qLen.toFixed(1)}秒ごとに ${'ABCDEF'.slice(0,c.n).split('').join('/')} を切り替え（ビート頭で）`;
+  let t;
+  if(!prev) t='黒からフェードイン';
+  else if(c.sec!==prev.sec) t={chorus:'ビート頭でハードカット（直前に一瞬ホワイトフラッシュ）',quiet:'音が引く瞬間にクロスディゾルブ',pre:'マッチカット（同じ位置・同じ形でつなぐ）',interlude:'ホイップパンでつなぐ',outro:'スローなディゾルブ',bridge:'一瞬の暗転からカットイン'}[c.sec.type]||'小節頭でカット';
+  else if(c.role && prev.role && c.role!==prev.role && (c.role==='memory'||prev.role==='memory')) t='白く飛ばしてつなぐ（フラッシュバック）';
+  else t=c.tier==='high'?'ビート頭でカット':'小節頭でカット';
+  if(c.last) t+=' ／ 最後は黒へフェードアウト';
+  return t;
+}
+function applyDirection(cuts,cid){
+  const C=CONCEPTS[cid], dur=getDuration();
+  S.motif = C ? keyMotif(cid) : null;
+  const totalChorus=new Set(cuts.filter(c=>c.sec.type==='chorus').map(c=>c.si)).size;
+  let prevSize=-1, chorusNth=0; const seen=new Set();
+  cuts.forEach((c,i)=>{
+    c.concept=C?cid:null;
+    if(!seen.has(c.si)){ seen.add(c.si); if(c.sec.type==='chorus') chorusNth++; }
+    if(!C){ c.role=null; c.size=null; c.color=null; c.beat=null; c.motifHit=false; c.transition=transitionFor(c,cuts[i-1]); return; }
+    const t=c.sec.type, r=C.roles[t]||'drama';
+    c.role=Array.isArray(r)? r[c.j%r.length] : r;
+    const seq=SIZE_SEQ[t]||SIZE_SEQ.verse; let sz=seq[c.j%seq.length];
+    if(c.role==='perf') sz=c.tier==='high'?4:3;
+    if(c.role==='abstract') sz=5;
+    if(c.role==='scenery') sz=Math.min(sz,1);
+    if(c.quick) sz=[4,1,5,2,3,0][c.j%6];
+    if(sz===prevSize) sz= sz>=3 ? sz-1 : sz+1;
+    prevSize=sz; c.size=sz;
+    let col={...C.color(t,(c.start+0.001)/dur,c.role)};
+    if(t==='chorus' && chorusNth>1){ const top=chorusNth===totalChorus; col.jp+=top?'（最高潮）':'（前のサビより一段鮮やかに）'; col.en+=top?', at peak intensity':', more saturated than the previous chorus'; }
+    c.color=col; c.beat=C.beats[t]||null;
+    c.motifHit = c.first || c.last || (c.j===0 && (t==='chorus'||t==='bridge'));
+    c.transition=transitionFor(c,cuts[i-1]);
+  });
+}
+function buildPlan(cid){
+  const C=CONCEPTS[cid]; if(!C) return null;
+  const [lj,le]=C.log(S.motif);
+  const colors=S.sections.map((s,i)=>{ const c=S.cuts.find(x=>x.si===i); return c&&c.color? {label:s.label,...c.color} : null; }).filter(Boolean);
+  return {source:'app', name:C.jp, auto:(S.settings.concept||'auto')==='auto', loglineJp:lj, loglineEn:le, rules:C.rules, motif:S.motif, colors};
+}
+function buildEdl(){ const e=[]; S.cuts.forEach(c=>c.uses.forEach(u=>e.push({s:u.s,e:u.e,in:u.in,ci:c.i}))); return e.sort((a,b)=>a.s-b.s); }
+const pad2=n=>String(n).padStart(2,'0');
+const safeHex=h=>/^#[0-9a-f]{3,8}$/i.test(String(h||'').trim())? String(h).trim() : '#555';
+function swatches(hex,cls){ return (hex&&hex.length)? `<span class="${cls||'swi'}">${hex.map(h=>`<i style="background:${safeHex(h)}"></i>`).join('')}</span>` : ''; }
+
+/* ============================================================
    状態
    ============================================================ */
 const S = {
   audio:null, audioName:'', audioUrl:null,
   images:[], sections:[], sectionsEdited:false, lyricsKey:'',
   cuts:[], seed:1, stale:false, curCut:-1, stopAt:null,
-  settings:{lang:'both', aspect:'16:9', minLen:4, maxLen:8, ratio:100, incLyrics:false},
+  settings:{lang:'both', aspect:'16:9', minLen:4, maxLen:8, ratio:100, incLyrics:false, concept:'auto', quick:'chorus'},
+  plan:null, edl:[], motif:null, aiMode:false,
 };
 const LS_KEY = 'flow-mv-cutter:v1';
 
@@ -956,17 +1176,19 @@ function getCtx(){
     light:lights[0]||null, bias,
     styleEn, styleJp: style||'シネマティックで高品質なアニメーション', locEn, subjEn,
     hasStyle: !!(style||styleEnRaw),
+    motifUser: $('#motif').value.trim(),
   };
 }
 
 function generateCuts(keepOverrides){
   if(!S.sections.length || (!S.sectionsEdited && S.lyricsKey!==$('#lyrics').value)) estimateSections();
   const dur=getDuration(); const {minLen,maxLen}=readLenSettings();
-  const old=keepOverrides? S.cuts : [];
+  const old=(keepOverrides && !S.aiMode)? S.cuts : [];
   const cuts=[];
   S.sections.forEach((sec,si)=>{
     const a=sec.start, b=secEnd(si), d=b-a; if(d<=0.05) return;
     const se=secEnergy(si);
+    if(useQuick(sec,se) && d>=quickLen()*2){ quickClips(sec,si,a,b).forEach(c=>{ c.se=se; cuts.push(c); }); return; }
     let target=maxLen-(maxLen-minLen)*clamp(se+0.1*(sec.type==='chorus'),0,1);
     if(getBpm()>150) target*=0.9;
     let n=Math.max(1,Math.round(d/target));
@@ -980,7 +1202,6 @@ function generateCuts(keepOverrides){
       pts.push(ok(st)?st:raw[j]);
     }
     pts.push(b);
-    // 歌詞の割り振り
     const timed=sec.lines.length && sec.lines.every(l=>l.t!=null);
     const lineBuckets=Array.from({length:n},()=>[]);
     sec.lines.forEach((l,j)=>{
@@ -991,23 +1212,26 @@ function generateCuts(keepOverrides){
     });
     for(let j=0;j<n;j++){
       const s=pts[j], e=pts[j+1];
-      const ce=meanE(s,e);
-      cuts.push({sec, si, start:s, end:e, dur:e-s, j, n, lines:lineBuckets[j], ce, se,
+      cuts.push({sec, si, start:s, end:e, dur:e-s, j, n, lines:lineBuckets[j], ce:meanE(s,e), se, uses:[{s,e,in:0}],
         rise: !!(S.audio && S.audio.rises.some(r=>r.t>=s-0.3 && r.t<e-0.5))});
     }
   });
   const ctx=getCtx();
   const ratio=S.settings.ratio/100;
   cuts.forEach((c,i)=>{
-    c.i=i; c.first=i===0; c.last=i===cuts.length-1;
+    c.i=i; c.first=c.uses.some(u=>u.s<0.05); c.last=c.uses.some(u=>u.e>=dur-0.05);
     const base = c.ce==null? c.se : 0.65*c.ce+0.35*c.se;
     c.energy=clamp(0.75*base+0.25*TYPES[c.sec.type].expect+ctx.bias,0,1);
     c.tier = c.energy<0.4?'low':c.energy<0.68?'mid':'high';
+    if(c.quick && c.tier==='low') c.tier='mid';
     c.useImg = S.images.length>0 && Math.floor((i+1)*ratio+1e-9)>Math.floor(i*ratio+1e-9);
     const o=old[i]; c.override = o? {...o.override} : {primary:'auto', mode:'auto'};
   });
-  S.cuts=cuts;
+  S.cuts=cuts; S.aiMode=false;
+  applyDirection(cuts, resolveConcept());
   assignAll(ctx);
+  S.plan=buildPlan(cuts[0]?.concept);
+  S.edl=buildEdl();
   S.stale=false; renderCuts(); drawWave();
   $('#output').classList.remove('hidden');
   ['#btnCsvTop','#btnTxtTop','#btnShuffle'].forEach(s=>$(s).disabled=false);
@@ -1034,9 +1258,13 @@ function chooseAssets(c,usage,prevId){
   if(!primary){
     const aff=AFFINITY[c.sec.type]||AFFINITY.verse;
     const firstChorus=c.sec.type==='chorus' && c.j===0 && !S.cuts.slice(0,c.i).some(x=>x.sec.type==='chorus');
+    // 監督モードの役割・速いカットの角度に合う画像を優先
+    const want = c.quick ? [['char'],['key','bg'],['prop','scene','key'],['scene','bg'],['char'],['bg','key']][c.j%6]
+      : ({perf:['char'],scenery:['bg','key'],abstract:['prop','scene','key'],memory:['scene','char','key'],drama:['char','scene']}[c.role]||[]);
     let best=-1e9;
     imgs.forEach((im,idx)=>{
       let s=aff[im.role]||1;
+      if(want.includes(im.role)) s+=2;
       if(im.pref!=='auto'){ s+= im.pref===c.sec.type ? 5 : -3; }
       if(im.role==='key' && (firstChorus||c.last)) s+=3;
       if(im.role==='char' && c.lines.length) s+=0.6;
@@ -1050,13 +1278,11 @@ function chooseAssets(c,usage,prevId){
   let mode = ov.mode!=='auto' ? ov.mode : (primary.mode!=='auto' ? primary.mode : (primary.role==='char'||primary.role==='prop' ? 'ingredient':'frame'));
   const list=[primary];
   if(mode==='ingredient' && (primary.role==='char'||primary.role==='prop')){
-    // キャラに合わせる背景を選ぶ
     let best=-1e9, comp=null;
     imgs.forEach(im=>{ if(im===primary || !(im.role==='bg'||im.role==='scene')) return;
       let s=(im.role==='bg'?2:1)-(usage[im.id]||0)*0.8; if(im.pref!=='auto') s+= im.pref===c.sec.type?3:-2; if(s>best){best=s;comp=im;} });
     if(comp) list.push(comp);
-    // 小物がキャラと同じセクション指定ならさらに追加
-    if(primary.role==='char'){ const prop=imgs.find(im=>im.role==='prop' && im.pref===c.sec.type); if(prop) list.push(prop); }
+    if(primary.role==='char'){ const prop=imgs.find(im=>im.role==='prop' && (im.pref===c.sec.type || (c.motifHit && im.pref==='auto'))); if(prop) list.push(prop); }
   }
   c.assets={mode,imgs:list.slice(0,3)};
 }
@@ -1075,24 +1301,26 @@ function memoDesc(im){
 }
 function buildPrompts(c, ctx, prevCam){
   ctx=ctx||getCtx();
-  const rng=mulberry32(hashStr(S.seed+':'+c.i+':'+c.sec.type));
+  const rng=mulberry32(hashStr(S.seed+':'+c.i+':'+c.sec.type+':'+(c.letter||'')));
   const pick=(arr,avoid)=>{ let k=Math.floor(rng()*arr.length); if(arr.length>1 && arr[k][0]===avoid) k=(k+1)%arr.length; return arr[k]; };
   const T=TYPES[c.sec.type], tier=c.tier, bpm=Math.round(getBpm());
+  const dirOn=!!(c.concept && CONCEPTS[c.concept]);
 
   // カメラ
   let cam;
-  if(c.first && (c.sec.type==='intro' || c.energy<0.5)) cam=CAM_OPEN;
-  else if(c.last && (c.sec.type==='outro'|| c.energy<0.55)) cam=CAM_CLOSE;
-  else if(c.sec.type==='pre' && c.j===c.n-1) cam=CAM_BUILD;
+  if(c.first && !c.quick && (c.sec.type==='intro' || c.energy<0.5)) cam=CAM_OPEN;
+  else if(c.last && !c.quick && (c.sec.type==='outro'|| c.energy<0.55)) cam=CAM_CLOSE;
+  else if(c.sec.type==='pre' && c.j===c.n-1 && !c.quick) cam=CAM_BUILD;
   else cam=pick(CAM[tier],prevCam);
   let camEn=cam[0], camJp=cam[1];
-  if(c.sec.type==='chorus' && c.j===0){ camEn+=', starting right on the downbeat'; camJp+='（ビート頭で動き出す）'; }
+  if(c.sec.type==='chorus' && c.j===0 && !c.quick){ camEn+=', starting right on the downbeat'; camJp+='（ビート頭で動き出す）'; }
   if(c.rise){ camEn+=', accelerating as the music builds'; camJp+='。音の盛り上がりに合わせて加速'; }
   c.camKey=cam[0];
 
   // 光
   const lt=pick(LIGHT[tier]);
   let lightEn=lt[0], lightJp=lt[1];
+  if(dirOn && c.role==='memory'){ lightEn='warm hazy sunlight with soft halation'; lightJp='やわらかくにじむ暖かな光'; }
   if(ctx.light){ lightEn+=', '+ctx.light.light; lightJp+='、'+ctx.light.ljp; }
 
   // テンポ
@@ -1113,24 +1341,47 @@ function buildPrompts(c, ctx, prevCam){
   const tailJp='文字・字幕・ロゴは入れない。';
 
   const A=c.assets, P=A.imgs[0];
+  const instrNoChar = INSTRUMENTAL.has(c.sec.type) && !c.lines.length && !S.images.some(x=>x.role==='char');
+  const charSubject = A.mode==='frame' ? P.role==='char' : A.mode==='ingredient' ? A.imgs.some(x=>x.role==='char') : !instrNoChar;
+  let role = dirOn ? c.role : null;
+  const hasPeople = charSubject || (A.mode!=='none' && A.imgs.some(x=>x.role==='key'||x.role==='scene'));
+  if(role==='perf' && !hasPeople) role = tier==='high' ? 'abstract' : 'scenery';
+  c.roleUsed=role;
+  const CH = role==='perf' ? ACT_PERF : ACT_CHAR;
+
+  // 監督モードの指示（ショット・役割・物語・キーモチーフ・色）
+  let dEn='', dJp='';
+  if(dirOn){
+    const sz=SIZES[c.size], R=ROLE[role]||{};
+    const parts=[[A.mode==='frame'?`Framing: settle into ${/^[aeiou]/.test(sz[0])?'an':'a'} ${sz[0]}.`:`Shot: ${sz[0]}.`, A.mode==='frame'?`構図：最後は${sz[1]}に収める。`:`ショット：${sz[1]}。`]];
+    if(R.enL) parts.push([R.enL,R.jpL]);
+    if(role==='drama' && c.beat) parts.push([`Story beat: ${c.beat[1]}.`,`物語：${c.beat[0]}。`]);
+    if(c.motifHit) parts.push([`Make the key motif, ${S.motif[1]}, clearly visible in the frame.`,`キーモチーフ「${S.motif[0]}」をはっきり映す。`]);
+    if(c.last) parts.push(c.concept==='loop'?['Mirror the exact composition of the opening shot, with one meaningful detail changed.','冒頭カットと同じ構図にし、ひとつだけ意味のある違いを入れる。']:['Mirror the composition of the opening shot to close the story.','冒頭カットと同じ構図で締めくくる。']);
+    parts.push([`Color palette: ${c.color.en}.`,`色：${c.color.jp}。`]);
+    dEn=parts.map(p=>p[0]).join(' ')+' '; dJp=parts.map(p=>p[1]).join('');
+  }
+  if(c.quick){ dEn+=`Keep continuous, energetic motion through the whole clip so it can be cut into short ${c.qLen.toFixed(1)}-second fragments on the beat. `; dJp+=`${c.qLen.toFixed(1)}秒ずつ切り出して使うので、全編を通して動きを止めない。`; }
+
   let en, jp, dirJp;
+  c.image=null;
   if(A.mode==='frame'){
     let subjEn, subjJp, act;
-    if(P.role==='char'){ act=pick(ACT_CHAR[tier]); const d=memoDesc(P); subjEn=`The character in the image${d.en?` (${d.en})`:''} ${act[0]}.`; subjJp=`画像のキャラクター${d.jp?`（${d.jp}）`:''}が${act[1]}。`; }
+    if(P.role==='char'){ act=pick(CH[tier]); const d=memoDesc(P); subjEn=`The character in the image${d.en?` (${d.en})`:''} ${act[0]}.`; subjJp=`画像のキャラクター${d.jp?`（${d.jp}）`:''}が${act[1]}。`; }
     else if(P.role==='prop'){ act=pick(ACT_PROP[tier]); subjEn=`The object in the image ${act[0]}.`; subjJp=`画像の物が${act[1]}。`; }
     else if(P.role==='bg'){ act=pick(ACT_BG[tier]); subjEn=`In the scene, ${act[0]}.`; subjJp=`画像の景色の中で、${act[1]}。`; }
     else { act=pick(ACT_SCENE[tier]); subjEn=`The picture comes to life: ${act[0]}.`; subjJp=`絵全体が動き出し、${act[1]}。`; }
-    en=`Animate this image as a music video shot. ${subjEn} ${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}; keep the original composition, character design, colors and art style of the image. ${tail}`;
-    jp=`この画像をMVの1カットとして動かす。${subjJp}${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}（元画像の構図・キャラクターデザイン・色・画風を保つ）。${tailJp}`;
+    en=`Animate this image as a music video shot. ${subjEn} ${dEn}${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}; keep the original composition, character design, colors and art style of the image. ${tail}`;
+    jp=`この画像をMVの1カットとして動かす。${subjJp}${dJp}${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}（元画像の構図・キャラクターデザイン・色・画風を保つ）。${tailJp}`;
     dirJp=act[1];
   } else if(A.mode==='ingredient' && P.role!=='char' && P.role!=='prop' && !A.imgs.some(x=>x.role==='char')){
     const act=pick((P.role==='bg'?ACT_BG:ACT_SCENE)[tier]);
-    en=`Music video shot using the ingredient image${A.imgs.length>1?'s':''} as the scene. In the scene, ${act[0]}. ${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}. Keep the look, colors and details of the ingredient image consistent. ${tail}`;
-    jp=`素材画像の場面を使ったMVの1カット。場面の中で、${act[1]}。${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}。素材画像の見た目・色・細部を保つ。${tailJp}`;
+    en=`Music video shot using the ingredient image${A.imgs.length>1?'s':''} as the scene. In the scene, ${act[0]}. ${dEn}${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}. Keep the look, colors and details of the ingredient image consistent. ${tail}`;
+    jp=`素材画像の場面を使ったMVの1カット。場面の中で、${act[1]}。${dJp}${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}。素材画像の見た目・色・細部を保つ。${tailJp}`;
     dirJp=act[1];
   } else if(A.mode==='ingredient'){
     const ch=A.imgs.find(x=>x.role==='char')||P, bg=A.imgs.find(x=>x.role==='bg'||x.role==='scene'), pr=A.imgs.find(x=>x.role==='prop' && x!==P);
-    const act = P.role==='prop'? pick(ACT_PROP[tier]) : pick(ACT_CHAR[tier]);
+    const act = P.role==='prop'? pick(ACT_PROP[tier]) : pick(CH[tier]);
     const d=memoDesc(ch);
     const who = P.role==='prop' ? 'the object from the ingredient image' : `the character from the ingredient image${d.en?` (${d.en})`:''}`;
     const whoJp = P.role==='prop' ? '素材画像の物' : `素材画像のキャラクター${d.jp?`（${d.jp}）`:''}`;
@@ -1138,31 +1389,35 @@ function buildPrompts(c, ctx, prevCam){
     const whereJp = bg ? '背景の素材画像の場所で' : (settingJp ? `${settingJp}で` : '世界観に合う場所で');
     const propEn = pr ? ` The object from the third ingredient image appears in the scene.` : '';
     const propJp = pr ? '3枚目の素材画像の小物も画面に登場させる。' : '';
-    en=`Music video shot featuring ${who}, ${whereEn}. ${P.role==='prop'?'The object':'The character'} ${act[0]}.${propEn} ${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}. Keep the ${P.role==='prop'?'object':"character's face, hairstyle and outfit"} exactly consistent with the ingredient image. ${tail}`;
-    jp=`${whoJp}が主役のMVの1カット。${whereJp}、${act[1]}。${propJp}${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}。${P.role==='prop'?'物の形・色':'キャラクターの顔・髪型・衣装'}は素材画像と完全に一致させる。${tailJp}`;
+    en=`Music video shot featuring ${who}, ${whereEn}. ${P.role==='prop'?'The object':'The character'} ${act[0]}.${propEn} ${dEn}${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}. Keep the ${P.role==='prop'?'object':"character's face, hairstyle and outfit"} exactly consistent with the ingredient image. ${tail}`;
+    jp=`${whoJp}が主役のMVの1カット。${whereJp}、${act[1]}。${propJp}${dJp}${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}。${P.role==='prop'?'物の形・色':'キャラクターの顔・髪型・衣装'}は素材画像と完全に一致させる。${tailJp}`;
     dirJp=act[1];
   } else {
     // 元画像なし：画像を新規生成 → 開始フレームとして動かす
     const hasChar=S.images.some(x=>x.role==='char');
-    const instr=INSTRUMENTAL.has(c.sec.type) && !c.lines.length;
     let subjEn, subjJp, act, actPre, actPreJp;
-    if(instr && !hasChar){ act=pick(ACT_BG[tier]); subjEn='a scenic view with no people'; subjJp='人物のいない印象的な風景'; actPre='In the scene, '; actPreJp='景色の中で、'; }
-    else { act=pick(ACT_CHAR[tier]); subjEn= hasChar? 'the same main character as the reference image' : (ctx.subjEn||'the main character'); subjJp= hasChar? '参照画像と同じ主人公':'主人公'; actPre='The character '; actPreJp='主人公が'; }
+    if(!charSubject){ act=pick(ACT_BG[tier]); subjEn='a scenic view with no people'; subjJp='人物のいない印象的な風景'; actPre='In the scene, '; actPreJp='景色の中で、'; }
+    else { act=pick(CH[tier]); subjEn= hasChar? 'the same main character as the reference image' : (ctx.subjEn||'the main character'); subjJp= hasChar? '参照画像と同じ主人公':'主人公'; actPre='The character '; actPreJp='主人公が'; }
     const aspEn=S.settings.aspect==='9:16'?'vertical 9:16':'widescreen 16:9', aspJp=S.settings.aspect==='9:16'?'縦9:16':'横16:9';
+    const compEn = dirOn ? SIZES[c.size][0] : T.compEn, compJp = dirOn ? SIZES[c.size][1]+'の構図' : T.compJp;
+    const extraEn = dirOn ? [`color palette of ${c.color.en}`, c.motifHit?`${S.motif[1]} featured prominently`:'', role==='memory'?'warm hazy film look with soft halation':''] : [];
+    const extraJp = dirOn ? [`色：${c.color.jp}`, c.motifHit?`キーモチーフ「${S.motif[0]}」を目立たせる`:'', role==='memory'?'暖かくかすんだフィルム調':''] : [];
     c.image={
-      en:`${ctx.styleEn}, cinematic still frame from a music video, ${subjEn}, ${settingEn}${motifs.length?', '+motifs.map(m=>m.en).join(', '):''}, ${T.compEn}, ${lightEn}, ${[T.feelEn,...ctx.moodEn.slice(0,2)].join(', ')} atmosphere, highly detailed, ${aspEn} composition, no text`,
-      jp:[ctx.styleJp,'MVの1シーンの静止画',subjJp,settingJp,T.compJp,`光：${lightJp}`,`雰囲気：${[T.feelJp,...ctx.moodJp.slice(0,2)].join('・')}`,'高精細',`${aspJp}の構図`,'文字なし'].filter(Boolean).join('、'),
+      en:[ctx.styleEn,'cinematic still frame from a music video',subjEn,settingEn,...motifs.map(m=>m.en),compEn,lightEn,...extraEn,`${[T.feelEn,...ctx.moodEn.slice(0,2)].join(', ')} atmosphere`,'highly detailed',`${aspEn} composition`,'no text'].filter(Boolean).join(', '),
+      jp:[ctx.styleJp,'MVの1シーンの静止画',subjJp,settingJp,compJp,`光：${lightJp}`,...extraJp,`雰囲気：${[T.feelJp,...ctx.moodJp.slice(0,2)].join('・')}`,'高精細',`${aspJp}の構図`,'文字なし'].filter(Boolean).join('、'),
     };
-    en=`Animate this image as a music video shot. ${actPre}${act[0]}. ${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}; keep the composition and art style of the start frame. ${tail}`;
-    jp=`この画像をMVの1カットとして動かす。${actPreJp}${act[1]}。${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}（開始フレームの構図と画風を保つ）。${tailJp}`;
+    en=`Animate this image as a music video shot. ${actPre}${act[0]}. ${dEn}${motifEn}${lyrEn}Camera: ${camEn}. Lighting: ${lightEn}. Motion: ${tempoEn}. Mood: ${moodEn}. Style: ${ctx.styleEn}; keep the composition and art style of the start frame. ${tail}`;
+    jp=`この画像をMVの1カットとして動かす。${actPreJp}${act[1]}。${dJp}${motifJp}${lyrJp}カメラ：${camJp}。光：${lightJp}。動き：${tempoJp}。雰囲気：${moodJp}。画風：${ctx.styleJp}（開始フレームの構図と画風を保つ）。${tailJp}`;
     dirJp=act[1];
   }
-  if(A.mode!=='none') c.image=null;
   c.video={en,jp};
-  c.direction=`${dirJp} ／ ${camJp.split('（')[0].split('。')[0]}`;
+  const camShort=camJp.split('（')[0].split('。')[0];
+  c.direction=dirJp;
+  c.shotJp = dirOn ? `${SIZES[c.size][1]}・${camShort}` : camShort;
+  c.intentJp = dirOn ? [ROLE[role]?.jp, role==='drama'&&c.beat?c.beat[0]:'', c.motifHit?'キーモチーフ登場':'', c.last?'冒頭と呼応':''].filter(Boolean).join('／') : '';
   c.notes=[];
-  if(c.dur<readLenSettings().minLen-0.01) c.notes.push('短いカットです。前後のカットとつなげてもOK');
-  if(A.mode==='none'){ const ch=S.images.find(x=>x.role==='char'); if(ch) c.notes.push(`キャラを統一するなら「${ch.name}」を画像生成の参照画像に追加`); }
+  if(!c.quick && c.dur<readLenSettings().minLen-0.01) c.notes.push('短いカットです。前後のカットとつなげてもOK');
+  if(A.mode==='none'){ const ch=S.images.find(x=>x.role==='char'); if(ch && charSubject) c.notes.push(`キャラを統一するなら「${ch.name}」を画像生成の参照画像に追加`); }
 }
 function flowHow(c){
   const A=c.assets;
@@ -1281,12 +1536,13 @@ function drawWave(){
     g.fillStyle='#6c7289'; g.font='13px "Hiragino Sans","Noto Sans JP",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
     g.fillText('曲を読み込むと波形と盛り上がりが表示されます（曲なしでも長さとBPMを入れれば使えます）',w/2,mid); g.textAlign='left';
   }
-  // カット帯
+  // カット帯（編集タイムライン）
   const y=h-cutH-3;
-  if(S.cuts.length){
-    S.cuts.forEach((c,i)=>{ const x0=X(c.start), x1=X(c.end);
-      g.fillStyle= c.assets.mode==='none' ? (i%2?'#5a4a2a':'#6e5a30') : (i%2?'#2c4a56':'#33606e'); g.fillRect(x0+.5,y,Math.max(1,x1-x0-1),cutH);
-      if(x1-x0>18){ g.fillStyle='#e9ebf3'; g.font='600 10px sans-serif'; g.textBaseline='middle'; g.fillText(String(i+1),x0+4,y+cutH/2+.5); } });
+  if(S.edl && S.edl.length){
+    S.edl.forEach((p,k)=>{ const c=S.cuts[p.ci]; if(!c) return; const x0=X(p.s), x1=X(p.e);
+      g.fillStyle= c.assets.mode==='none' ? (k%2?'#5a4a2a':'#6e5a30') : c.uses.length>1 ? (k%2?'#4a2c56':'#5e3870') : (k%2?'#2c4a56':'#33606e');
+      g.fillRect(x0+.5,y,Math.max(1,x1-x0-1),cutH);
+      if(x1-x0>16){ g.fillStyle='#e9ebf3'; g.font='600 10px sans-serif'; g.textBaseline='middle'; g.fillText(String(p.ci+1),x0+3,y+cutH/2+.5); } });
   } else { g.fillStyle='#1a1d27'; g.fillRect(0,y,w,cutH); g.fillStyle='#6c7289'; g.font='10px sans-serif'; g.textBaseline='middle'; g.fillText('カット（生成後に表示）',6,y+cutH/2+.5); }
   drawOverlay();
 }
@@ -1317,7 +1573,7 @@ function loop(){
   if(!player.paused) requestAnimationFrame(loop);
 }
 function highlightCut(){
-  const t=player.currentTime; const i=S.cuts.findIndex(c=>t>=c.start&&t<c.end);
+  const t=player.currentTime; const p=(S.edl||[]).find(x=>t>=x.s&&t<x.e); const i=p?p.ci:-1;
   if(i!==S.curCut){ $$('.cut.playing').forEach(x=>x.classList.remove('playing')); if(i>=0){ const el=$(`.cut[data-i="${i}"]`); if(el) el.classList.add('playing'); } S.curCut=i; }
 }
 document.addEventListener('keydown',e=>{
@@ -1424,7 +1680,7 @@ function renderTags(){
 let lyrTimer=null;
 $('#lyrics').addEventListener('input',()=>{ save(); clearTimeout(lyrTimer); lyrTimer=setTimeout(()=>{
   if(!S.sectionsEdited) estimateSections(); else $('#secNotice').classList.remove('hidden'); markStale(); },600); });
-['#memo','#style','#styleEn'].forEach(s=>$(s).addEventListener('input',()=>{ renderTags(); markStale(); save(); }));
+['#memo','#style','#styleEn','#motif'].forEach(s=>$(s).addEventListener('input',()=>{ renderTags(); markStale(); save(); }));
 $('#durIn').addEventListener('change',()=>{ $('#durIn').value=fmt(getDuration()).replace(/\.0$/,''); if(!S.sectionsEdited) estimateSections(); else { renderSections(); drawWave(); } save(); });
 $('#bpmIn').addEventListener('change',()=>{ $('#bpmIn').dataset.user='1'; updateBar(); if(!S.sectionsEdited) estimateSections(); else drawWave(); markStale(); save(); });
 
@@ -1432,14 +1688,19 @@ $('#bpmIn').addEventListener('change',()=>{ $('#bpmIn').dataset.user='1'; update
 function setupSeg(id,key,after){ $(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $$(id+' button').forEach(x=>x.classList.toggle('on',x===b)); S.settings[key]=b.dataset.v; save(); after&&after(); }); }
 setupSeg('#segLang','lang',()=>{ if(S.cuts.length) renderCuts(); });
 setupSeg('#segAspect','aspect',markStale);
+setupSeg('#segQuick','quick',markStale);
+$('#concept').innerHTML=`<option value="auto">おまかせ（雰囲気メモから選ぶ）</option>${CONCEPT_ORDER.map(k=>`<option value="${k}">${CONCEPTS[k].jp}</option>`).join('')}<option value="simple">シンプル（演出なし）</option>`;
+function showConceptDesc(){ const v=$('#concept').value; $('#conceptDesc').textContent = CONCEPTS[v]? CONCEPTS[v].desc : v==='auto' ? `いまの入力なら「${CONCEPTS[resolveConcept()]?.jp||'歌唱×ドラマ'}」になります` : 'ショット・色・物語の設計を入れず、動きとカメラだけを決めます'; }
+$('#concept').addEventListener('change',()=>{ S.settings.concept=$('#concept').value; showConceptDesc(); markStale(); save(); });
 $('#ratio').addEventListener('input',()=>{ S.settings.ratio=+$('#ratio').value; $('#ratioV').textContent=S.settings.ratio+'%'; markStale(); save(); });
 $('#incLyrics').addEventListener('change',()=>{ S.settings.incLyrics=$('#incLyrics').checked; markStale(); save(); });
 ['#minLen','#maxLen'].forEach(s=>$(s).addEventListener('change',()=>{ const r=readLenSettings(); $('#minLen').value=r.minLen; $('#maxLen').value=r.maxLen; S.settings.minLen=r.minLen; S.settings.maxLen=r.maxLen; markStale(); save(); }));
 
-function markStale(){ if(S.cuts.length){ S.stale=true; $('#stale').classList.remove('hidden'); } }
-$('#btnGen').onclick=()=>{ generateCuts(false); $('#stale').classList.add('hidden'); $('#output').scrollIntoView({behavior:'smooth',block:'start'}); toast(`${S.cuts.length}カットを作りました`); };
-$('#btnRegen').onclick=()=>{ generateCuts(true); $('#stale').classList.add('hidden'); toast('再生成しました'); };
-$('#btnShuffle').onclick=()=>{ S.seed++; generateCuts(true); $('#stale').classList.add('hidden'); toast('別パターンにしました'); };
+function markStale(){ if(typeof showConceptDesc==='function' && $('#concept').options.length) showConceptDesc(); if(S.cuts.length && !S.aiMode){ S.stale=true; $('#stale').classList.remove('hidden'); } }
+const confirmReplaceAi=()=>!S.aiMode || confirm('監督AIから取り込んだ演出を、アプリの自動演出で置き換えますか？');
+$('#btnGen').onclick=()=>{ if(!confirmReplaceAi()) return; generateCuts(false); $('#stale').classList.add('hidden'); $('#output').scrollIntoView({behavior:'smooth',block:'start'}); toast(`${S.cuts.length}カットを作りました`); };
+$('#btnRegen').onclick=()=>{ if(!confirmReplaceAi()) return; generateCuts(true); $('#stale').classList.add('hidden'); toast('再生成しました'); };
+$('#btnShuffle').onclick=()=>{ if(!confirmReplaceAi()) return; S.seed++; generateCuts(true); $('#stale').classList.add('hidden'); toast('別パターンにしました'); };
 
 /* ============================================================
    描画：カット割り表
@@ -1447,47 +1708,71 @@ $('#btnShuffle').onclick=()=>{ S.seed++; generateCuts(true); $('#stale').classLi
 function renderSummary(){
   const n=S.cuts.length, used=S.cuts.filter(c=>c.assets.mode!=='none').length;
   const fr=S.cuts.filter(c=>c.assets.mode==='frame').length, ing=S.cuts.filter(c=>c.assets.mode==='ingredient').length;
-  $('#outSummary').innerHTML=`<span class="chip"><b>${n}</b> カット</span><span class="chip"><b>${fmt(getDuration())}</b></span><span class="chip">BPM <b>${Math.round(getBpm()*10)/10}</b></span>
+  $('#outSummary').innerHTML=`<span class="chip">Flowで作る <b>${n}</b> 本</span><span class="chip">編集カット <b>${S.edl.length}</b></span><span class="chip"><b>${fmt(getDuration())}</b></span><span class="chip">BPM <b>${Math.round(getBpm()*10)/10}</b></span>
     <span class="chip loc">開始フレーム <b>${fr}</b></span><span class="chip style">素材 <b>${ing}</b></span><span class="chip mood">新規生成 <b>${n-used}</b></span>`;
   renderImages();
 }
+function renderPlan(){
+  const P=S.plan, el=$('#plan');
+  if(!P){ el.innerHTML=''; el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  el.innerHTML=`<div class="plan-h"><span class="badge ${P.source==='ai'?'mode-ing':'mode-frame'}">${P.source==='ai'?'監督AIの演出':'監督モード'}</span><b class="plan-name">${esc(P.title||P.name||'')}</b>${P.auto?'<span class="tag">おまかせで選択</span>':''}</div>
+    ${P.loglineJp?`<div class="plan-log">${esc(P.loglineJp)}</div>`:''}${P.loglineEn?`<div class="plan-log en">${esc(P.loglineEn)}</div>`:''}
+    ${P.motif&&P.motif[0]?`<div class="plan-motif">キーモチーフ：<b>${esc(P.motif[0])}</b>${P.motif[1]&&P.motif[1]!==P.motif[0]?' / '+esc(P.motif[1]):''}</div>`:''}
+    ${P.rules&&P.rules.length?`<ul class="plan-rules">${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+    ${P.colors&&P.colors.length?`<div class="small muted" style="margin-bottom:6px">カラースクリプト</div><div class="cscript">${P.colors.map(c=>`<div class="cs">${swatches(c.hex,'sw')}<div class="cs-l">${esc(c.label)}</div><div class="cs-c">${esc(c.jp||c.en||'')}</div></div>`).join('')}</div>`:''}`;
+}
 function renderCuts(){
   $('#cuts').innerHTML=S.cuts.map(cutHtml).join('');
-  renderSummary(); S.curCut=-1; highlightCut();
+  renderPlan(); renderSummary(); S.curCut=-1; highlightCut();
+  ['#btnCsvTop','#btnTxtTop'].forEach(s=>$(s).disabled=!S.cuts.length);
 }
 function pblock(cls,title,sub,lang,text,key,i){
   return `<div class="pblock ${cls}"><div class="pblock-h"><span class="lang-tag">${lang}</span><span class="t">${title}</span><span class="s">${sub}</span><span class="spacer"></span><button class="btn copy" data-copy="${i}:${key}">コピー</button></div><pre>${esc(text)}</pre></div>`;
 }
 function cutHtml(c){
-  const T=TYPES[c.sec.type], A=c.assets, lang=S.settings.lang, i=c.i;
+  const T=TYPES[c.sec.type]||TYPES.verse, A=c.assets, lang=S.settings.lang, i=c.i, multi=c.uses.length>1;
   const tags=[];
-  if(c.j===0) tags.push(`<span class="tag">${esc(c.sec.label)}の頭</span>`);
+  if(c.quick) tags.push(`<span class="tag hot">速いカット ${c.letter}</span>`);
+  else if(c.j===0) tags.push(`<span class="tag">${esc(c.sec.label)}の頭</span>`);
   if(c.rise) tags.push('<span class="tag hot">盛り上がり▲</span>');
-  tags.push(`<span class="tag">${{low:'静',mid:'中',high:'動'}[c.tier]} ${Math.round(c.energy*100)}%</span>`);
+  if(c.roleUsed) tags.push(`<span class="tag">${ROLE[c.roleUsed].jp}</span>`);
+  if(c.motifHit) tags.push('<span class="tag hot">モチーフ</span>');
+  if(c.tier) tags.push(`<span class="tag">${{low:'静',mid:'中',high:'動'}[c.tier]} ${Math.round(c.energy*100)}%</span>`);
   const modeBadge = A.mode==='frame' ? '<span class="badge mode-frame">開始フレーム</span>' : A.mode==='ingredient' ? '<span class="badge mode-ing">素材（Ingredients）</span>' : '<span class="badge mode-new">新規生成</span>';
-  const files = A.imgs.length ? `<div class="asset-files">${A.imgs.map((im,k)=>`<div class="af"><img src="${im.url}" alt=""><div><div class="n" title="${esc(im.name)}">${esc(im.name)}</div><div class="r">${ROLES[im.role].jp}${A.mode==='ingredient'?` ・素材${k+1}`:''}</div></div></div>`).join('')}</div>` : '';
-  const opts = S.images.length ? `<div class="row2">
+  const files = A.imgs.length ? `<div class="asset-files">${A.imgs.map((im,k)=>`<div class="af">${im.url?`<img src="${im.url}" alt="">`:'<div class="noimg">未登録</div>'}<div><div class="n" title="${esc(im.name)}">${esc(im.name)}</div><div class="r">${im.missing?'この名前の画像が登録されていません':ROLES[im.role].jp}${A.mode==='ingredient'?` ・素材${k+1}`:''}</div></div></div>`).join('')}</div>` : '';
+  const opts = (!c.ai && S.images.length) ? `<div class="row2">
       <select class="in" data-cut="${i}" data-f="primary" title="使う画像"><option value="auto" ${c.override.primary==='auto'?'selected':''}>画像：おまかせ</option>${S.images.map(im=>`<option value="${im.id}" ${c.override.primary===im.id?'selected':''}>${esc(im.name)}</option>`).join('')}<option value="none" ${c.override.primary==='none'?'selected':''}>使わない（新規生成）</option></select>
       <select class="in" data-cut="${i}" data-f="mode" title="使い方"><option value="auto" ${c.override.mode==='auto'?'selected':''}>使い方：自動</option><option value="frame" ${c.override.mode==='frame'?'selected':''}>開始フレーム</option><option value="ingredient" ${c.override.mode==='ingredient'?'selected':''}>素材</option></select>
     </div>` : '';
+  const tc = multi ? `<span class="tc">${c.uses.length}回使う<small>計${c.dur.toFixed(1)}秒</small></span>` : `<span class="tc">${fmt(c.start)} → ${fmt(c.end)}<small>${c.dur.toFixed(1)}秒</small></span>`;
+  const usesHtml = multi ? `<div class="uses">${c.uses.map(u=>`<span>${fmt(u.s)}–${fmt(u.e)} <small>← 生成した動画の ${u.in.toFixed(1)}秒目から</small></span>`).join('')}</div>` : '';
+  const dirs=[
+    c.shotJp?`<div><b>ショット</b>${esc(c.shotJp)}</div>`:'',
+    c.direction?`<div><b>動き</b>${esc(c.direction)}</div>`:'',
+    c.intentJp?`<div><b>演出意図</b>${esc(c.intentJp)}</div>`:'',
+    c.transition?`<div><b>つなぎ</b>${esc(c.transition)}</div>`:'',
+    c.color?`<div><b>色</b>${swatches(c.color.hex)}${esc(c.color.jp||c.color.en||'')}</div>`:'',
+  ].join('');
   let prompts='';
   if(c.image){
-    if(lang!=='jp') prompts+=pblock('img','① 画像生成プロンプト','開始フレーム用の静止画を作る','EN',c.image.en,'ien',i);
-    if(lang!=='en') prompts+=pblock('img','① 画像生成プロンプト','開始フレーム用の静止画を作る','JP',c.image.jp,'ijp',i);
+    if(lang!=='jp' && c.image.en) prompts+=pblock('img','① 画像生成プロンプト','開始フレーム用の静止画を作る','EN',c.image.en,'ien',i);
+    if(lang!=='en' && c.image.jp) prompts+=pblock('img','① 画像生成プロンプト','開始フレーム用の静止画を作る','JP',c.image.jp,'ijp',i);
   }
   const vt = c.image ? '② 動画プロンプト' : '動画プロンプト';
   const vs = A.mode==='frame'?'フレームから動画':A.mode==='ingredient'?'素材から動画':'作った画像を開始フレームに';
-  if(lang!=='jp') prompts+=pblock('',vt,vs,'EN',c.video.en,'ven',i);
-  if(lang!=='en') prompts+=pblock('',vt,vs,'JP',c.video.jp,'vjp',i);
+  if(lang!=='jp' && c.video.en) prompts+=pblock('',vt,vs,'EN',c.video.en,'ven',i);
+  if(lang!=='en' && c.video.jp) prompts+=pblock('',vt,vs,'JP',c.video.jp,'vjp',i);
+  if(!prompts) prompts='<div class="hint">（このカットのプロンプトはありません）</div>';
   return `<div class="cut" data-i="${i}">
     <div class="cut-meta">
-      <div class="cut-top"><span class="cut-no">#${String(i+1).padStart(2,'0')}</span>
-        <button class="icon-btn" data-play="${i}" title="このカットを再生" ${S.audio?'':'disabled'}>▶</button>
-        <span class="tc">${fmt(c.start)} → ${fmt(c.end)}<small>${c.dur.toFixed(1)}秒</small></span></div>
+      <div class="cut-top"><span class="cut-no">#${pad2(i+1)}</span>
+        <button class="icon-btn" data-play="${i}" title="このカットを再生" ${S.audio?'':'disabled'}>▶</button>${tc}</div>
+      ${usesHtml}
       <div class="cut-top"><span class="badge" style="color:${T.color};border-color:${T.color}80;background:${T.color}14">${esc(c.sec.label)}</span>${tags.join('')}</div>
       <div class="lyric ${c.lines.length?'':'none'}">${c.lines.length? esc(c.lines.join('\n')) : '（歌詞なし）'}</div>
       <div class="asset"><div class="asset-mode">${modeBadge}</div>${files}<div class="how">${esc(flowHow(c))}</div>${opts}</div>
-      <div class="direction"><b>演出：</b>${esc(c.direction)}</div>
+      ${dirs?`<div class="dirs">${dirs}</div>`:''}
       ${c.notes.length?`<div class="notes">${c.notes.map(esc).join('<br>')}</div>`:''}
       <button class="btn sm" data-copy="${i}:all">このカットを全部コピー</button>
     </div>
@@ -1500,7 +1785,7 @@ $('#cuts').addEventListener('change',e=>{
   regenCut(c.i); drawWave();
 });
 $('#cuts').addEventListener('click',e=>{
-  const p=e.target.closest('[data-play]'); if(p){ const c=S.cuts[+p.dataset.play]; playFrom(c.start,c.end); return; }
+  const p=e.target.closest('[data-play]'); if(p){ const c=S.cuts[+p.dataset.play]; playFrom(c.uses[0].s,c.uses[0].e); return; }
   const b=e.target.closest('[data-copy]'); if(!b) return;
   const [i,key]=b.dataset.copy.split(':'); const c=S.cuts[+i];
   const text = key==='all' ? cutText(c) : ({ven:c.video.en,vjp:c.video.jp,ien:c.image?.en,ijp:c.image?.jp})[key];
@@ -1519,72 +1804,227 @@ async function copyText(t, btn){
 /* ============================================================
    書き出し
    ============================================================ */
+function cutTime(c){ return c.uses.length>1 ? c.uses.map(u=>`${fmt(u.s)}-${fmt(u.e)}（動画の${u.in.toFixed(1)}秒目から）`).join(' / ') : `${fmt(c.start)} - ${fmt(c.end)}（${c.dur.toFixed(1)}秒）`; }
 function cutText(c, all){
   const lang=all?'both':S.settings.lang; const L=[];
-  L.push(`■ CUT ${String(c.i+1).padStart(2,'0')}｜${fmt(c.start)} - ${fmt(c.end)}（${c.dur.toFixed(1)}秒）｜${c.sec.label}`);
+  L.push(`■ CUT ${pad2(c.i+1)}｜${c.sec.label}${c.quick?`｜速いカット${c.letter}`:''}`);
+  L.push(`使う位置：${cutTime(c)}`);
   L.push(`歌詞：${c.lines.length?c.lines.join(' / '):'（なし）'}`);
   L.push(`素材：${assetText(c)}`);
   L.push(flowHow(c));
-  L.push(`演出：${c.direction}`);
+  if(c.shotJp) L.push(`ショット：${c.shotJp}`);
+  if(c.direction) L.push(`動き：${c.direction}`);
+  if(c.intentJp) L.push(`演出意図：${c.intentJp}`);
+  if(c.transition) L.push(`つなぎ：${c.transition}`);
+  if(c.color) L.push(`色：${c.color.jp||c.color.en}`);
   c.notes.forEach(n=>L.push(`※ ${n}`));
-  if(c.image){ if(lang!=='jp') L.push('','[① 画像生成プロンプト EN]',c.image.en); if(lang!=='en') L.push('','[① 画像生成プロンプト JP]',c.image.jp); }
+  if(c.image){ if(lang!=='jp'&&c.image.en) L.push('','[① 画像生成プロンプト EN]',c.image.en); if(lang!=='en'&&c.image.jp) L.push('','[① 画像生成プロンプト JP]',c.image.jp); }
   const v=c.image?'② 動画プロンプト':'動画プロンプト';
-  if(lang!=='jp') L.push('',`[${v} EN]`,c.video.en);
-  if(lang!=='en') L.push('',`[${v} JP]`,c.video.jp);
+  if(lang!=='jp'&&c.video.en) L.push('',`[${v} EN]`,c.video.en);
+  if(lang!=='en'&&c.video.jp) L.push('',`[${v} JP]`,c.video.jp);
   return L.join('\n');
 }
 function buildTxt(){
-  const ctx=getCtx();
+  const ctx=getCtx(), P=S.plan;
   const H=[
     '=== Google Flow MV カット割り ===',
     `曲：${S.audioName||'（曲ファイルなし）'}　総時間：${fmt(getDuration())}　BPM：${Math.round(getBpm()*10)/10}　1小節：${barLen().toFixed(2)}秒`,
-    `画面比率：${S.settings.aspect}　カット数：${S.cuts.length}`,
+    `画面比率：${S.settings.aspect}　Flowで作る動画：${S.cuts.length}本　編集カット：${S.edl.length}`,
     `画風・世界観：${$('#style').value.trim()||'（指定なし）'}${$('#styleEn').value.trim()?' / '+$('#styleEn').value.trim():''}`,
     `雰囲気キーワード：${ctx.moodJp.join('、')||'（なし）'}`,
     '',
-    '--- 構成 ---',
-    ...S.sections.map((s,i)=>`${fmt(s.start)} - ${fmt(secEnd(i))}  ${s.label}（${TYPES[s.type].jp}）`),
-    '',
-    '--- 元画像 ---',
-    ...(S.images.length? S.images.map(im=>`${im.name}：${ROLES[im.role].jp}${im.memo?' / '+im.memo:''}`) : ['（なし）']),
-    '',
-    '※ 開始フレーム＝Flow「フレームから動画（Frames to Video）」、素材＝「素材から動画（Ingredients to Video）」。Flowは1回8秒生成なので、タイムコードに合わせてトリムしてください。',
-    '',
   ];
-  return H.join('\n')+'\n'+S.cuts.map(c=>cutText(c,true)).join('\n\n'+'-'.repeat(48)+'\n\n')+'\n';
+  if(P){
+    H.push(`--- 演出プラン（${P.source==='ai'?'監督AI':'監督モード'}） ---`, `コンセプト：${P.title||P.name||''}`);
+    if(P.loglineJp) H.push(`ログライン：${P.loglineJp}`);
+    if(P.loglineEn) H.push(`Logline: ${P.loglineEn}`);
+    if(P.motif&&P.motif[0]) H.push(`キーモチーフ：${P.motif[0]}${P.motif[1]&&P.motif[1]!==P.motif[0]?' / '+P.motif[1]:''}`);
+    (P.rules||[]).forEach(r=>H.push('・'+r));
+    if(P.colors&&P.colors.length){ H.push('カラースクリプト：'); P.colors.forEach(c=>H.push(`  ${c.label}：${c.jp||c.en||''}${c.hex&&c.hex.length?'（'+c.hex.join(' ')+'）':''}`)); }
+    H.push('');
+  }
+  H.push('--- 構成 ---', ...S.sections.map((s,i)=>`${fmt(s.start)} - ${fmt(secEnd(i))}  ${s.label}（${TYPES[s.type].jp}）`), '',
+    '--- 元画像 ---', ...(S.images.length? S.images.map(im=>`${im.name}：${ROLES[im.role].jp}${im.memo?' / '+im.memo:''}`) : ['（なし）']), '',
+    '※ 開始フレーム＝Flow「フレームから動画（Frames to Video）」、素材＝「素材から動画（Ingredients to Video）」。Flowは1回8秒生成なので、使う位置に合わせてトリムしてください。', '');
+  const edl=['','='.repeat(48),'--- 編集タイムライン（この順に並べる） ---',
+    ...S.edl.map((p,k)=>`${String(k+1).padStart(3,'0')}  ${fmt(p.s)} - ${fmt(p.e)}  ← CUT ${pad2(p.ci+1)} の ${p.in.toFixed(1)}〜${(p.in+p.e-p.s).toFixed(1)}秒`)];
+  return H.join('\n')+'\n'+S.cuts.map(c=>cutText(c,true)).join('\n\n'+'-'.repeat(48)+'\n\n')+'\n'+edl.join('\n')+'\n';
 }
 function csvCell(v){ v=String(v??''); return /[",\n\r]/.test(v)? '"'+v.replace(/"/g,'""')+'"' : v; }
 function buildCsv(){
-  const head=['カット','開始','終了','秒数','セクション','種類','歌詞','使用素材','Flowでの使い方','演出','動画プロンプト(EN)','動画プロンプト(JP)','画像生成プロンプト(EN)','画像生成プロンプト(JP)','メモ'];
-  const rows=S.cuts.map(c=>[c.i+1,fmt(c.start),fmt(c.end),c.dur.toFixed(1),c.sec.label,TYPES[c.sec.type].jp,c.lines.join(' / '),assetText(c),flowHow(c),c.direction,c.video.en,c.video.jp,c.image?.en||'',c.image?.jp||'',c.notes.join(' / ')]);
+  const head=['カット','使う位置','使用秒数','セクション','種類','歌詞','使用素材','Flowでの使い方','ショット','動き','演出意図','つなぎ','色','動画プロンプト(EN)','動画プロンプト(JP)','画像生成プロンプト(EN)','画像生成プロンプト(JP)','メモ'];
+  const rows=S.cuts.map(c=>[c.i+1,cutTime(c),c.dur.toFixed(1),c.sec.label,TYPES[c.sec.type].jp,c.lines.join(' / '),assetText(c),flowHow(c),c.shotJp||'',c.direction||'',c.intentJp||'',c.transition||'',c.color?(c.color.jp||c.color.en||''):'',c.video.en,c.video.jp,c.image?.en||'',c.image?.jp||'',c.notes.join(' / ')]);
+  return '﻿'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+}
+function buildEdlCsv(){
+  const head=['順番','開始','終了','秒数','セクション','使うカット','動画のイン(秒)','動画のアウト(秒)','歌詞'];
+  const rows=S.edl.map((p,k)=>{ const c=S.cuts[p.ci]; const mid=(p.s+p.e)/2, si=S.sections.findIndex((x,i)=>mid>=x.start && mid<secEnd(i)); return [k+1,fmt(p.s),fmt(p.e),(p.e-p.s).toFixed(2),S.sections[si]?.label||c.sec.label,'CUT '+pad2(p.ci+1),p.in.toFixed(2),(p.in+p.e-p.s).toFixed(2),c.uses.length===1?c.lines.join(' / '):'']; });
   return '﻿'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
 function download(name,text,mime){ const blob=new Blob([text],{type:mime}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
 const doCsv=()=>{ if(!S.cuts.length) return toast('先にカット割りを生成してください'); download(baseName()+'_flow_cuts.csv',buildCsv(),'text/csv;charset=utf-8'); };
 const doTxt=()=>{ if(!S.cuts.length) return toast('先にカット割りを生成してください'); download(baseName()+'_flow_cuts.txt',buildTxt(),'text/plain;charset=utf-8'); };
+$('#btnEdl').onclick=()=>{ if(!S.cuts.length) return toast('先にカット割りを生成してください'); download(baseName()+'_flow_timeline.csv',buildEdlCsv(),'text/csv;charset=utf-8'); };
 $('#btnCsv').onclick=doCsv; $('#btnCsvTop').onclick=doCsv; $('#btnTxt').onclick=doTxt; $('#btnTxtTop').onclick=doTxt;
-$('#btnCopyAllVideo').onclick=()=>{ const lang=S.settings.lang; copyText(S.cuts.map(c=>`#${String(c.i+1).padStart(2,'0')} ${fmt(c.start)}-${fmt(c.end)} ${c.sec.label}｜${assetText(c)}\n${lang!=='jp'?c.video.en+'\n':''}${lang!=='en'?c.video.jp+'\n':''}`).join('\n')); };
-$('#btnCopyAllImage').onclick=()=>{ const lang=S.settings.lang; const list=S.cuts.filter(c=>c.image); if(!list.length) return toast('画像生成が必要なカットはありません（全カット元画像を使用）'); copyText(list.map(c=>`#${String(c.i+1).padStart(2,'0')} ${fmt(c.start)}-${fmt(c.end)} ${c.sec.label}\n${lang!=='jp'?c.image.en+'\n':''}${lang!=='en'?c.image.jp+'\n':''}`).join('\n')); };
+$('#btnCopyAllVideo').onclick=()=>{ const lang=S.settings.lang; copyText(S.cuts.map(c=>`#${pad2(c.i+1)} ${c.sec.label}${c.quick?' 速いカット'+c.letter:''}｜${cutTime(c)}｜${assetText(c)}\n${lang!=='jp'?c.video.en+'\n':''}${lang!=='en'?c.video.jp+'\n':''}`).join('\n')); };
+$('#btnCopyAllImage').onclick=()=>{ const lang=S.settings.lang; const list=S.cuts.filter(c=>c.image); if(!list.length) return toast('画像生成が必要なカットはありません（全カット元画像を使用）'); copyText(list.map(c=>`#${pad2(c.i+1)} ${c.sec.label}｜${cutTime(c)}\n${lang!=='jp'?c.image.en+'\n':''}${lang!=='en'?c.image.jp+'\n':''}`).join('\n')); };
+
+/* ============================================================
+   監督AI（外部AIとコピペで往復）
+   ============================================================ */
+function buildDirectorPrompt(){
+  if(!S.sections.length) estimateSections();
+  const dur=getDuration(), bpm=Math.round(getBpm()*10)/10;
+  const img0=S.images.find(x=>x.role!=='char')||S.images[0];
+  const example={
+    title:'MVのタイトル案',
+    concept:{logline_ja:'MV全体を貫くアイデアを1文で', logline_en:'one-sentence logline in English', key_motif_ja:'キーモチーフ', key_motif_en:'key motif in English', visual_rules_ja:['この MV の演出ルール1','演出ルール2','演出ルール3']},
+    color_script:[{section:S.sections[0]?.label||'イントロ', palette_ja:'色の設計', palette_en:'color palette in English', hex:['#1d2b53','#3b4a7a','#a3b1d6']}],
+    cuts:[
+      {no:1,start:'00:00.0',end:'00:05.6',section:S.sections[0]?.label||'イントロ',lyric:'',shot:'超ロング・ゆっくりドリーイン',intent:'このカットの演出意図',transition:'黒からフェードイン',color:'静かな群青',source:img0?'frame':'new',images:img0?[img0.name]:[],video_prompt_en:'English prompt for Flow (40-90 words)',video_prompt_ja:'同じ内容の日本語',image_prompt_en:img0?'':'image prompt for the start frame',image_prompt_ja:''},
+      {no:2,start:'00:40.2',end:'00:42.1',section:'サビ',lyric:'',shot:'クローズアップ',intent:'速いカット（カット1の素材を使い回し）',transition:'ビート頭でカット',reuse_of:1,in:2.0},
+    ],
+  };
+  const L=[];
+  L.push('あなたは世界トップクラスのミュージックビデオ監督です。以下の楽曲のMVを、Google Flow（Veo）で映像を生成する前提で、カット割りまで演出してください。');
+  L.push('既存の有名MVや特定の作品の模倣ではなく、この曲のためだけのオリジナルの演出にしてください。');
+  L.push('曲ファイルや元画像が添付されている場合は、実際に聴いて・見て判断してください。','');
+  L.push('# 楽曲データ');
+  L.push(`- ファイル：${S.audioName||'（なし）'}`);
+  L.push(`- 総時間：${fmt(dur)}（${dur.toFixed(1)}秒）`);
+  L.push(`- BPM：${bpm}／1拍 ${beatLen().toFixed(3)}秒／1小節 ${barLen().toFixed(3)}秒／最初の小節頭 ${gridOffset().toFixed(2)}秒`);
+  if(S.audio && S.audio.rises.length) L.push(`- 静→動の盛り上がり：${S.audio.rises.map(r=>fmt(r.t)).join('、')}`);
+  L.push('','# 曲の構成（開始〜終了｜盛り上がり度 0〜100｜歌詞）');
+  S.sections.forEach((s,i)=>{ L.push(`${i+1}. ${s.label}［${TYPES[s.type].jp}］ ${fmt(s.start)}〜${fmt(secEnd(i))}｜${Math.round(secEnergy(i)*100)}`); s.lines.forEach(l=>L.push(`   ${l.t!=null?'['+fmt(l.t)+'] ':''}${l.text}`)); });
+  L.push('','# 曲の雰囲気・展開メモ', $('#memo').value.trim()||'（なし）');
+  L.push('','# 画風・世界観', [$('#style').value.trim(),$('#styleEn').value.trim()].filter(Boolean).join(' / ')||'（おまかせ）');
+  if($('#motif').value.trim()) L.push('','# キーモチーフ（必ず使う）', $('#motif').value.trim());
+  const cs=S.settings.concept; if(CONCEPTS[cs]) L.push('','# 演出コンセプトの希望', `${CONCEPTS[cs].jp}（${CONCEPTS[cs].desc}）`);
+  L.push('','# 使える元画像（最優先で使う。ファイル名は一字一句そのまま）');
+  if(S.images.length) S.images.forEach(im=>L.push(`- ${im.name}｜${ROLES[im.role].jp}${im.pref!=='auto'?'｜'+TYPES[im.pref].jp+'で優先':''}${im.memo?'｜'+im.memo:''}`)); else L.push('- なし（全カット source を "new" にする）');
+  L.push('','# 制作上の制約',
+    `- 画面比率は ${S.settings.aspect}。`,
+    '- Google Flow は1回の生成が8秒。1カットの使用尺は8秒以下にする。',
+    '- 元画像を使うカットは source を "frame"（フレームから動画：画像1枚を開始フレームにする）か "ingredients"（素材から動画：最大3枚）にし、images に上のファイル名をそのまま書く。キャラクターを背景の中で動かすなら ingredients。',
+    '- 元画像を使わないカットだけ source を "new" にし、開始フレーム用の画像生成プロンプト（image_prompt_en / image_prompt_ja）を書く。',
+    '- video_prompt_en は Flow にそのまま貼る本番プロンプト。被写体・動き・カメラワーク・光・色・雰囲気を具体的に（40〜90語）。元画像を使うカットは見た目の説明より「動き・カメラ・光」を中心に書き、キャラクターの顔・髪型・衣装を元画像と一致させる指示を入れる。画面に文字・字幕・ロゴを出さない指示も入れる。',
+    '- video_prompt_ja は同じ内容の日本語版。',
+    '- 速いカット（1〜2小節）を使うときは、同じ生成動画を別の時間で使い回してよい。そのカットは reuse_of に元カットの no、in に「生成動画の何秒目から使うか」を書き、プロンプトは省略してよい。',
+    `- カットの境目は小節頭か拍頭に合わせ、00:00.0 から ${fmt(dur)} まで隙間・重なりなく埋める。時間は "mm:ss.s" 形式。`,
+    '');
+  L.push('# 演出で必ず考えること',
+    '1. MV全体を貫くコンセプト（ログライン1文）と、起承転結のある構成',
+    '2. カラースクリプト：セクションごとの色の設計と、曲が進むにつれての変化',
+    '3. ショットサイズの流れ（引きと寄りの組み立て）と、カメラワークの意図',
+    '4. 何度も登場するキーモチーフと、冒頭とラストの呼応',
+    '5. 歌唱パート・ドラマパート・イメージカットの配分',
+    '6. 編集のリズム：サビの速いカット、溜めの長回し、セクションのつなぎ方',
+    '7. 元画像のキャラクターと世界観を全編で一貫させること','');
+  L.push('# 出力形式','次の形のJSONだけを ```json のコードブロックで出力してください。前置きや解説は不要です（下の値は書き方の例です）。','```json',JSON.stringify(example,null,2),'```');
+  return L.join('\n');
+}
+function setAiStatus(msg,cls){ const el=$('#aiStatus'); el.textContent=msg; el.className='small '+(cls||''); }
+function toSec(v){ if(v==null||v==='') return null; if(typeof v==='number') return v; return parseTime(String(v)); }
+function importDirector(raw){
+  let txt=String(raw||'').trim(); if(!txt){ setAiStatus('AIの返答を貼り付けてください','err'); return; }
+  const fence=txt.match(/```(?:json)?\s*([\s\S]*?)```/); if(fence) txt=fence[1];
+  const a=txt.indexOf('{'), b=txt.lastIndexOf('}');
+  if(a<0||b<a){ setAiStatus('JSONが見つかりませんでした。返答の { 〜 } の部分を貼ってください','err'); return; }
+  txt=txt.slice(a,b+1);
+  let data;
+  try{ data=JSON.parse(txt); }catch(e){
+    try{ data=JSON.parse(txt.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,'$1')); }
+    catch(e2){ setAiStatus('JSONの形が崩れていて読めませんでした（'+e.message+'）。AIに「JSONだけを出し直して」と頼んでください','err'); return; }
+  }
+  const list=Array.isArray(data.cuts)?data.cuts:[];
+  if(!list.length){ setAiStatus('cuts（カットの一覧）が空です','err'); return; }
+  if(!S.sections.length) estimateSections();
+  const dur=getDuration(), warn=[], byNo=new Map(), gens=[];
+  const norm=n=>String(n).trim().toLowerCase(), stem=n=>norm(n).replace(/\.[^.]+$/,'');
+  const findImg=n=>S.images.find(x=>x.name===String(n).trim()) || S.images.find(x=>norm(x.name)===norm(n)) || S.images.find(x=>stem(x.name)===stem(n)) || null;
+  const csMap=new Map((Array.isArray(data.color_script)?data.color_script:[]).map(x=>[String(x.section||'').trim(),x]));
+  list.forEach((r,k)=>{
+    const no=r.no??(k+1);
+    const s=toSec(r.start), e=toSec(r.end);
+    if(s==null||e==null||e<=s){ warn.push(`#${no}：時間が読めないので飛ばしました`); return; }
+    if(r.reuse_of!=null && r.reuse_of!==''){
+      const g=byNo.get(r.reuse_of)||byNo.get(Number(r.reuse_of));
+      if(g){ g.uses.push({s,e,in:toSec(r.in)||0}); if(r.lyric && !g.lines.includes(String(r.lyric))) g.lines.push(String(r.lyric)); return; }
+      warn.push(`#${no}：使い回し元 #${r.reuse_of} が見つからないので、通常のカットとして扱います`);
+    }
+    const si=S.sections.findIndex((x,i)=>s>=x.start-0.05 && s<secEnd(i));
+    const label=String(r.section||S.sections[si]?.label||'—');
+    const sec={label, type:guessType(r.section||S.sections[si]?.label||'')};
+    const names=(Array.isArray(r.images)?r.images:(r.images?[r.images]:[])).filter(Boolean).map(String);
+    const imgs=names.map(n=>findImg(n)||{id:'missing-'+hashStr(n),name:n,url:'',role:'scene',missing:true});
+    imgs.filter(x=>x.missing).forEach(x=>warn.push(`#${no}：画像「${x.name}」が登録されていません`));
+    const src=String(r.source||'').toLowerCase();
+    let mode=src.startsWith('ing')?'ingredient':src.startsWith('fr')?'frame':'none';
+    if(mode!=='none' && !imgs.length) mode='none';
+    const ce=meanE(s,e), en=ce==null?TYPES[sec.type].expect:ce;
+    const cs=csMap.get(label);
+    const color = r.color ? {jp:String(r.color), hex:Array.isArray(r.hex)?r.hex:(cs?.hex||[])} : cs ? {jp:cs.palette_ja||'', en:cs.palette_en||'', hex:cs.hex||[]} : null;
+    const c={ai:true, no, sec, si, start:s, end:e, dur:e-s, uses:[{s,e,in:toSec(r.in)||0}], lines:r.lyric?[String(r.lyric)]:[],
+      energy:en, tier:en<0.4?'low':en<0.68?'mid':'high', rise:false, j:1,
+      assets:{mode, imgs:mode==='none'?[]:imgs.slice(0,3)},
+      video:{en:String(r.video_prompt_en||''), jp:String(r.video_prompt_ja||r.video_prompt_jp||'')},
+      image:(r.image_prompt_en||r.image_prompt_ja)?{en:String(r.image_prompt_en||''),jp:String(r.image_prompt_ja||'')}:null,
+      shotJp:String(r.shot||''), intentJp:String(r.intent||''), transition:String(r.transition||''), color,
+      direction:'', notes:[], override:{primary:'auto',mode:'auto'}};
+    if(mode!=='none') c.image=null;
+    if(mode==='none' && !c.image) c.notes.push('画像生成プロンプトがありません（AIに追加を頼んでください）');
+    if(!c.video.en && !c.video.jp) c.notes.push('動画プロンプトがありません');
+    byNo.set(no,c); gens.push(c);
+  });
+  if(!gens.length){ setAiStatus('取り込めるカットがありませんでした\n'+warn.join('\n'),'err'); return; }
+  gens.sort((x,y)=>x.start-y.start);
+  gens.forEach((c,i)=>{
+    c.i=i; c.uses.sort((x,y)=>x.s-y.s); c.start=c.uses[0].s; c.end=c.uses[c.uses.length-1].e;
+    if(c.uses.length>1){ c.dur=c.uses.reduce((x,u)=>x+u.e-u.s,0); c.qLen=c.dur/c.uses.length; }
+    c.j = (i===0 || gens[i-1].sec.label!==c.sec.label) ? 0 : 1;
+    c.first=c.uses.some(u=>u.s<0.05); c.last=c.uses.some(u=>u.e>=dur-0.3);
+    if(c.uses.some(u=>u.e-u.s>8.05)) c.notes.push('8秒を超える部分があります。Flowでは2回に分けて生成してください');
+  });
+  S.cuts=gens; S.edl=buildEdl(); S.aiMode=true;
+  // 隙間・重なりのチェック
+  let t=0; S.edl.forEach(p=>{ if(p.s-t>0.3) warn.push(`${fmt(t)}〜${fmt(p.s)} が空いています`); if(t-p.s>0.3) warn.push(`${fmt(p.s)} 付近でカットが重なっています`); t=Math.max(t,p.e); });
+  if(dur-t>0.5) warn.push(`${fmt(t)} 以降（曲の最後まで）が空いています`);
+  const C=data.concept||{};
+  S.plan={source:'ai', title:String(data.title||'監督AIの演出'), loglineJp:C.logline_ja||C.logline||'', loglineEn:C.logline_en||'',
+    motif:(C.key_motif_ja||C.key_motif_en)?[String(C.key_motif_ja||C.key_motif_en),String(C.key_motif_en||'')]:null,
+    rules:Array.isArray(C.visual_rules_ja)?C.visual_rules_ja.map(String):[],
+    colors:(Array.isArray(data.color_script)?data.color_script:[]).map(x=>({label:String(x.section||''),jp:String(x.palette_ja||''),en:String(x.palette_en||''),hex:Array.isArray(x.hex)?x.hex:[]}))};
+  S.stale=false; $('#stale').classList.add('hidden');
+  renderCuts(); drawWave();
+  $('#output').classList.remove('hidden'); $('#btnShuffle').disabled=false;
+  setAiStatus(`取り込みました：Flowで作る動画 ${gens.length}本 / 編集カット ${S.edl.length}`+(warn.length?`\n確認してほしいこと：\n・${warn.slice(0,12).join('\n・')}${warn.length>12?`\n…ほか${warn.length-12}件`:''}`:''), warn.length?'':'ok');
+  $('#output').scrollIntoView({behavior:'smooth',block:'start'});
+  toast('監督AIの演出を取り込みました');
+}
+$('#btnAiCopy').onclick=()=>{ const t=buildDirectorPrompt(); $('#aiPrompt').value=t; copyText(t); setAiStatus(`依頼文をコピーしました（${t.length}文字）。AIに貼って送ってください`,'ok'); };
+$('#btnAiShow').onclick=()=>{ const ta=$('#aiPrompt'); if(ta.classList.contains('hidden')){ ta.value=buildDirectorPrompt(); ta.classList.remove('hidden'); $('#btnAiShow').textContent='依頼文を隠す'; } else { ta.classList.add('hidden'); $('#btnAiShow').textContent='依頼文を表示'; } };
+$('#btnAiImport').onclick=()=>importDirector($('#aiReply').value);
 
 /* ============================================================
    保存・復元（テキスト入力と設定のみ。ブラウザ内）
    ============================================================ */
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({memo:$('#memo').value,style:$('#style').value,styleEn:$('#styleEn').value,lyrics:$('#lyrics').value,dur:$('#durIn').value,bpm:$('#bpmIn').dataset.user?$('#bpmIn').value:'',settings:S.settings})); }catch(_){} }
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({memo:$('#memo').value,style:$('#style').value,styleEn:$('#styleEn').value,lyrics:$('#lyrics').value,motif:$('#motif').value,dur:$('#durIn').value,bpm:$('#bpmIn').dataset.user?$('#bpmIn').value:'',settings:S.settings})); }catch(_){} }
 function restore(){
   try{
     const d=JSON.parse(localStorage.getItem(LS_KEY)||'null'); if(!d) return;
-    $('#memo').value=d.memo||''; $('#style').value=d.style||''; $('#styleEn').value=d.styleEn||''; $('#lyrics').value=d.lyrics||'';
+    $('#memo').value=d.memo||''; $('#style').value=d.style||''; $('#styleEn').value=d.styleEn||''; $('#lyrics').value=d.lyrics||''; $('#motif').value=d.motif||'';
     if(d.dur) $('#durIn').value=d.dur; if(d.bpm){ $('#bpmIn').value=d.bpm; $('#bpmIn').dataset.user='1'; }
     Object.assign(S.settings,d.settings||{});
     $$('#segLang button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.settings.lang));
     $$('#segAspect button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.settings.aspect));
+    $$('#segQuick button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.settings.quick));
     $('#ratio').value=S.settings.ratio; $('#ratioV').textContent=S.settings.ratio+'%';
     $('#incLyrics').checked=!!S.settings.incLyrics; $('#minLen').value=S.settings.minLen; $('#maxLen').value=S.settings.maxLen;
   }catch(_){}
 }
 
 /* 初期化 */
-restore(); renderTags(); updateBar(); estimateSections(); renderImages();
+restore(); $('#concept').value=S.settings.concept||'auto'; renderTags(); updateBar(); estimateSections(); renderImages(); showConceptDesc();
 </script>
 </body>
 </html>

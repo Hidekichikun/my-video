@@ -19,6 +19,7 @@ import { CircleZeroShort, SHORT_CUTS as CZ_SHORT_CUTS, shortFrames as czShortFra
 import { CircleZeroTypeShort, TYPE_CUTS as CZ_TYPE_CUTS, typeFrames as czTypeFrames } from "./CircleZero/ShortType";
 import { CircleZeroIllustShort, ILLUST_CUTS_PROPS as CZ_IL_CUTS, illustFrames as czIlFrames } from "./CircleZero/ShortIllust";
 import { LumiaSlideOperation } from "./LumiaBeginningSea";
+import { SekaiMadaTochu, SEKAI_DURATION } from "./SekaiMadaTochu";
 import { Lumia, LUMIA_DURATION } from "./Lumia";
 
 // ---- 社畜シリーズ（ドット絵MV） ----
@@ -95,6 +96,9 @@ export const RemotionRoot: React.FC = () => {
         {/* Title card + scene 1 + scene 2 + end card (33.3s) */}
         <Composition id="Lumia" component={Lumia} durationInFrames={LUMIA_DURATION} {...HD} />
         <Composition id="LumiaSlideOperation" component={LumiaSlideOperation} durationInFrames={2700} {...HD} />
+
+        {/* 世界はまだ途中: Midjourney → Codex → Gemini(Veo) → ここで組み立て */}
+        <Composition id="SekaiMadaTochu" component={SekaiMadaTochu} durationInFrames={SEKAI_DURATION} {...HD} />
       </Folder>
 
       <Folder name="Shachiku-series">

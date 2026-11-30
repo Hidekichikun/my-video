@@ -14,6 +14,10 @@
 
 - `.claude/skills/remotion-lecture-video`：講義・解説動画（MathGacha 型）の組み立て。骨組み作成（`scaffold.py`）、音声の尺計測、確認用の静止画・動画の書き出し、BGMの測り方、つまずき集。新作はここから始める。
 
+## 次の動画制作でやること
+
+- 次に動画制作に進むときは、一度 `music/flow-mv-cutter.html`（ヒデキさんのPCの `C:\Users\hiden\my-video\music\flow-mv-cutter.html`）を使って作ってみる。まだ git に入っていないので、クラウドで使うときは先にコミットしてもらうか、PC側で開いて使う。中身を読んでから使い方を決める。
+
 ## フォルダの役割
 
 | フォルダ | 中身 | git |

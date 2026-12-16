@@ -20,6 +20,7 @@ import { CircleZeroTypeShort, TYPE_CUTS as CZ_TYPE_CUTS, typeFrames as czTypeFra
 import { CircleZeroIllustShort, ILLUST_CUTS_PROPS as CZ_IL_CUTS, illustFrames as czIlFrames } from "./CircleZero/ShortIllust";
 import { LumiaSlideOperation } from "./LumiaBeginningSea";
 import { SekaiMadaTochu, SEKAI_DURATION } from "./SekaiMadaTochu";
+import { ImNotThatStrong, IM_NOT_THAT_STRONG_DURATION } from "./ImNotThatStrong";
 import { Lumia, LUMIA_DURATION } from "./Lumia";
 
 // ---- 社畜シリーズ（ドット絵MV） ----
@@ -99,6 +100,8 @@ export const RemotionRoot: React.FC = () => {
 
         {/* 世界はまだ途中: Midjourney → Codex → Gemini(Veo) → ここで組み立て */}
         <Composition id="SekaiMadaTochu" component={SekaiMadaTochu} durationInFrames={SEKAI_DURATION} {...HD} />
+        {/* I'm not that strong（六ツ扉）: 28レイヤー透過パペット＋完全音ハメMV、イラスト切替にグリッチ */}
+        <Composition id="ImNotThatStrong" component={ImNotThatStrong} durationInFrames={IM_NOT_THAT_STRONG_DURATION} {...HD} />
       </Folder>
 
       <Folder name="Shachiku-series">

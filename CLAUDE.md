@@ -67,6 +67,7 @@
 | ルミアと始まりの海 | `Lumia`, `LumiaBeginningSea` | `photo/lumia/`, `movie/` | `ルミアと始まりの海` | |
 | So stupid, but so good | − | − | `So stupid, but so good` | `shorts/so-stupid-but-so-good` |
 | 世界はまだ途中 | `SekaiMadaTochu`（カット表 `cuts.json`） | `sekai-mada-tochu/` | `世界はまだ途中` | `music/世界はまだ途中_完成.wav`（v6）, `scripts/sekai_mada_tochu_*.py`, `photo/世界はまだ途中` |
+| I'm not that strong | `ImNotThatStrong`（切替グリッチ `Glitch.tsx` の `GLITCH_HITS`） | `im-not-that-strong/` | `I'm not that strong` | `scripts/render_im_not_that_strong.cjs`（still / preview / full）, `music/I’m not that strong.wav`, `photo/I'm not that strong` |
 
 ### 社畜シリーズ（ドット絵MV・チャンネル「ただいま正気を失い中」）
 

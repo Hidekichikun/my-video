@@ -13,8 +13,10 @@ import {
 import { audioData } from "./audioData";
 import { GoddessRig, RigPose } from "./GoddessRig";
 import { DynamicBackdrop, MistTransition, StageEffects } from "./StageEffects";
+import { BreakSlam } from "./BreakSlam";
 import { GlitchScene, getGlitchAt } from "./Glitch";
-import { LYRICS, LyricLine, getImpactPulse, getSectionAt } from "./timeline";
+import { LyricTypo } from "./LyricTypo";
+import { LYRICS, getImpactPulse, getSectionAt } from "./timeline";
 
 export const IM_NOT_THAT_STRONG_DURATION = audioData.totalFrames; // 5147 frames (171.56s @ 30fps)
 
@@ -193,18 +195,7 @@ const SCENE_SLOTS: SceneSlot[] = [
     yStart: 18,
     yEnd: 82,
   },
-  // Break（暗幕直後）：元絵の正面女神の顔を右寄りにエグく大拡大してどんどん迫る → STRONG(135.80s)で一気に全身の白い神へ！
-  {
-    angle: "fang",
-    start: 133.25,
-    end: 135.84,
-    fadeIn: 0.22,
-    fadeOut: 0.08,
-    scaleStart: 1.0,
-    scaleEnd: 1.0,
-    yStart: 0,
-    yEnd: 0,
-  },
+  // Break（2:12.5〜2:15.8）は暗幕のまま、BreakSlam の巨大文字＋ストロボで見せる
   // Last Chorus：STRONG(135.80s)ジャストで白い神（純白の翼＆ドレス＆白い肌＆マットな白い目）が降臨！
   {
     angle: "front",
@@ -298,8 +289,8 @@ function getBrightBgAt(t: number): number {
  */
 function getPreDropDarkAt(t: number): number {
   // Break の完全暗幕（後ろ姿が白に染まりきった直後に暗転 → 牙クローズアップが浮かぶ）
-  if (t >= 131.9 && t < 133.75) {
-    return interpolate(t, [131.9, 132.45, 133.15, 133.75], [0, 0.96, 0.96, 0], {
+  if (t >= 131.9 && t < 135.84) {
+    return interpolate(t, [131.9, 132.45, 135.7, 135.84], [0, 0.97, 0.97, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
@@ -576,130 +567,6 @@ const AngleCut: React.FC<{
   );
 };
 
-/** カッコいいグリッチ付きリリック表示 */
-const GlitchLyric: React.FC<{
-  line: LyricLine;
-  t: number;
-  frame: number;
-  brightBg: number;
-  /** 切替グリッチ中の追加の揺れ 0..1 */
-  extraGlitch?: number;
-}> = ({ line, t, frame, brightBg, extraGlitch = 0 }) => {
-  const dur = Math.max(0.4, line.end - line.start);
-  const local = t - line.start;
-  const fadeIn = Math.min(0.18, dur * 0.22);
-  const fadeOut = Math.min(0.24, dur * 0.24);
-  const opacity = interpolate(local, [0, fadeIn, dur - fadeOut, dur], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  if (opacity <= 0.01) return null;
-
-  const entryGlitch = local < 0.24 ? 1 - local / 0.24 : 0;
-  const beatGlitch = frame % 19 === 0 || frame % 29 === 0 ? 0.45 : 0;
-  const g = Math.max(entryGlitch, beatGlitch, extraGlitch);
-
-  const h1 = Math.sin(frame * 47.3) * 43758.5453;
-  const r1 = (h1 - Math.floor(h1)) * 2 - 1;
-  const h2 = Math.sin(frame * 83.1) * 43758.5453;
-  const r2 = (h2 - Math.floor(h2)) * 2 - 1;
-
-  const jitterX = g * r1 * 12;
-  const split = 2.4 + g * 7.5;
-
-  const isHook = line.emphasis === "hook";
-  const isBig = line.emphasis === "big";
-  const fontSize = isHook ? (line.isEnglish ? 70 : 60) : isBig ? 50 : 42;
-  const fontFamily = line.isEnglish ? FONT_EN : FONT_GLITCH;
-
-  const baseTextStyle: React.CSSProperties = {
-    fontFamily,
-    fontSize,
-    fontWeight: 600,
-    letterSpacing: line.isEnglish ? "0.12em" : "0.13em",
-    textAlign: "center",
-    whiteSpace: "nowrap",
-    lineHeight: 1.25,
-  };
-
-  const mainShadow =
-    brightBg > 0.3
-      ? "0 3px 18px rgba(6,6,12,0.98), 0 0 28px rgba(6,6,12,0.92), 0 0 6px rgba(6,6,12,0.95)"
-      : "0 3px 20px rgba(0,0,0,0.95), 0 0 18px rgba(255,40,140,0.35)";
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 80,
-        right: 80,
-        bottom: isHook ? 82 : 70,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        opacity,
-        transform: `translateX(${jitterX.toFixed(1)}px)`,
-        pointerEvents: "none",
-      }}
-    >
-      <div style={{ position: "relative", display: "inline-block" }}>
-        <div
-          style={{
-            ...baseTextStyle,
-            position: "absolute",
-            inset: 0,
-            color: "#52e8ff",
-            opacity: 0.55 + g * 0.35,
-            transform: `translate(${(-split).toFixed(1)}px, ${(r2 * g * 2.5).toFixed(1)}px)`,
-            clipPath: g > 0.25 ? "inset(0 0 42% 0)" : undefined,
-          }}
-        >
-          {line.text}
-        </div>
-
-        <div
-          style={{
-            ...baseTextStyle,
-            position: "absolute",
-            inset: 0,
-            color: "#ff2e93",
-            opacity: 0.6 + g * 0.35,
-            transform: `translate(${split.toFixed(1)}px, ${(-r2 * g * 2.5).toFixed(1)}px)`,
-            clipPath: g > 0.25 ? "inset(48% 0 0 0)" : undefined,
-          }}
-        >
-          {line.text}
-        </div>
-
-        <div
-          style={{
-            ...baseTextStyle,
-            position: "relative",
-            color: "#ffffff",
-            textShadow: mainShadow,
-          }}
-        >
-          {line.text}
-        </div>
-      </div>
-
-      {(isHook || g > 0.35) && (
-        <div
-          style={{
-            marginTop: 8,
-            width: isHook ? 190 : 120,
-            height: 2,
-            background: "linear-gradient(90deg, transparent, #52e8ff, #ffffff, #ff2e93, transparent)",
-            opacity: isHook ? 0.9 : 0.6,
-            transform: `translateX(${(r1 * g * 18).toFixed(1)}px)`,
-          }}
-        />
-      )}
-    </div>
-  );
-};
-
-
 /**
  * 時刻 t のシーン（背景＋イラスト＋霧＋前景エフェクト＋暗幕）。
  * 時刻だけで決まるので、グリッチの帯に「前の絵」「次の絵」を描くときにも使う。
@@ -863,7 +730,10 @@ export const ImNotThatStrong: React.FC = () => {
   const glitch = getGlitchAt(t);
   const glitchAmt = glitch?.amt ?? 0;
 
-  const activeLyric = LYRICS.find((l) => t >= l.start && t <= l.end);
+  const activeLyric = LYRICS.find((l) => t >= l.start && t <= l.end && !l.slam);
+  const { section } = getSectionAt(t);
+  const inChorus = section.id === "chorus1" || section.id === "chorus2" || section.id === "lastChorus";
+
   // オープニング・エンディングのフェード
   const introFade = interpolate(t, [0, 1.4], [0, 1], {
     extrapolateLeft: "clamp",
@@ -964,13 +834,17 @@ export const ImNotThatStrong: React.FC = () => {
           </div>
         )}
 
-        {/* グリッチ歌詞 */}
+        {/* ブレイク：巨大文字の叩きつけ＋白い女神のストロボ */}
+        <BreakSlam t={t} frame={frame} render={renderScene} />
+
+        {/* タイポグラフィ・グリッチの歌詞 */}
         {activeLyric && (
-          <GlitchLyric
+          <LyricTypo
             line={activeLyric}
             t={t}
             frame={frame}
             brightBg={brightBg}
+            chorus={inChorus}
             extraGlitch={glitchAmt * 0.9}
           />
         )}

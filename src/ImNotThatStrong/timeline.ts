@@ -240,6 +240,9 @@ export const IMPACT_TIMES = [
   62.88, // 間奏リフ
   90.53, // Chorus 2: STRONG 降臨！（修正済み）
   103.9, // Chorus 2 後半
+  134.24, // ブレイク：I'M（巨大文字）
+  134.68, // ブレイク：NOT
+  135.11, // ブレイク：THAT
   135.8, // Last Chorus: STRONG 白い神降臨！
   149.2, // Last Chorus 後半
   164.28, // アウトロリフ
@@ -251,64 +254,72 @@ export interface LyricLine {
   text: string;
   emphasis?: "hook" | "big" | "quiet";
   isEnglish?: boolean;
+  /** 大きくする言葉（行の中の一部） */
+  accent?: string;
+  /** 小細工を固定したいとき（省略時は行ごとにランダム） */
+  trick?: "drop" | "invert" | "rescramble" | "shift" | "none";
+  /** 英語フック：STRONG を叩きつける秒（ドロップ・衝撃に合わせる） */
+  strongAt?: number;
+  /** ブレイクの巨大文字演出で代わりに見せるので、通常の歌詞は出さない */
+  slam?: boolean;
 }
 
 export const LYRICS: LyricLine[] = [
   // Verse 1
-  { start: 15.2, end: 18.3, text: "既読のまま 閉じた画面" },
+  { start: 15.2, end: 18.3, text: "既読のまま 閉じた画面", accent: "既読" },
   { start: 18.35, end: 21.48, text: "「元気？」の返事 また明日" },
-  { start: 21.52, end: 24.98, text: "いつもの道を わざと遠回り" },
+  { start: 21.52, end: 24.98, text: "いつもの道を わざと遠回り", accent: "遠回り" },
   { start: 25.02, end: 28.6, text: "まっすぐ帰る 気になれなくて" },
 
   // Pre-Chorus 1
-  { start: 28.68, end: 32.3, text: "わかってんのに わかってんのに", emphasis: "quiet" },
-  { start: 32.38, end: 35.15, text: "平気なふりが やめられない", emphasis: "big" },
+  { start: 28.68, end: 32.3, text: "わかってんのに わかってんのに", trick: "rescramble", emphasis: "quiet" },
+  { start: 32.38, end: 35.15, text: "平気なふりが やめられない", accent: "平気なふり", emphasis: "big" },
 
   // Chorus 1
-  { start: 35.28, end: 38.15, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
-  { start: 38.2, end: 42.0, text: "ほんとは ずっと 弱いまま", emphasis: "big" },
-  { start: 42.05, end: 45.8, text: "ひとりで 平気な顔して", emphasis: "big" },
+  { start: 35.28, strongAt: 36.65, end: 38.15, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
+  { start: 38.2, end: 42.0, text: "ほんとは ずっと 弱いまま", accent: "弱いまま", emphasis: "big" },
+  { start: 42.05, end: 45.8, text: "ひとりで 平気な顔して", accent: "ひとり", emphasis: "big" },
   { start: 45.88, end: 49.1, text: "誰かを 待ってたんだ", emphasis: "big" },
-  { start: 49.18, end: 51.75, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
-  { start: 51.8, end: 55.15, text: "「助けて」も 言えないくせに", emphasis: "big" },
+  { start: 49.18, strongAt: 49.85, end: 51.75, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
+  { start: 51.8, end: 55.15, text: "「助けて」も 言えないくせに", accent: "「助けて」", emphasis: "big" },
   { start: 55.2, end: 58.5, text: "気づいてほしい なんて", emphasis: "big" },
-  { start: 58.55, end: 62.7, text: "ずるいよな 僕は", emphasis: "big" },
+  { start: 58.55, end: 62.7, text: "ずるいよな 僕は", accent: "ずるい", emphasis: "big" },
 
   // Verse 2
   { start: 69.68, end: 72.45, text: "恰好よく 見られたいとか" },
-  { start: 72.5, end: 75.3, text: "そんなんじゃ なかったんだ" },
-  { start: 75.38, end: 79.2, text: "ただ 君に 笑っててほしくて" },
-  { start: 79.28, end: 82.7, text: "それだけで 強がってた" },
+  { start: 72.5, end: 75.3, text: "そんなんじゃ なかったんだ", trick: "drop" },
+  { start: 75.38, end: 79.2, text: "ただ 君に 笑っててほしくて", accent: "笑ってて" },
+  { start: 79.28, end: 82.7, text: "それだけで 強がってた", accent: "強がってた" },
 
   // Pre-Chorus 2
-  { start: 82.78, end: 86.2, text: "わかってんのに わかってんのに", emphasis: "quiet" },
-  { start: 86.28, end: 89.25, text: "君の前だと 言えなくなる", emphasis: "big" },
+  { start: 82.78, end: 86.2, text: "わかってんのに わかってんのに", trick: "rescramble", emphasis: "quiet" },
+  { start: 86.28, end: 89.25, text: "君の前だと 言えなくなる", accent: "言えなくなる", emphasis: "big" },
 
   // Chorus 2
-  { start: 89.38, end: 92.15, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
-  { start: 92.2, end: 95.95, text: "ほんとは ずっと 弱いまま", emphasis: "big" },
-  { start: 96.0, end: 99.9, text: "ひとりで 平気な顔して", emphasis: "big" },
+  { start: 89.38, strongAt: 90.53, end: 92.15, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
+  { start: 92.2, end: 95.95, text: "ほんとは ずっと 弱いまま", accent: "弱いまま", emphasis: "big" },
+  { start: 96.0, end: 99.9, text: "ひとりで 平気な顔して", accent: "ひとり", emphasis: "big" },
   { start: 99.98, end: 103.2, text: "誰かを 待ってたんだ", emphasis: "big" },
-  { start: 103.28, end: 105.95, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
+  { start: 103.28, strongAt: 103.9, end: 105.95, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
   { start: 106.0, end: 109.15, text: "君が 笑ってくれると", emphasis: "big" },
-  { start: 109.2, end: 112.55, text: "うれしいくせに 目をそらして", emphasis: "big" },
+  { start: 109.2, end: 112.55, text: "うれしいくせに 目をそらして", accent: "目をそらして", emphasis: "big" },
   { start: 112.6, end: 118.6, text: "なんでもない顔を してしまう", emphasis: "big" },
 
   // Bridge
   { start: 118.88, end: 122.3, text: "No need to be perfect", emphasis: "quiet", isEnglish: true },
   { start: 122.38, end: 125.3, text: "No need to show it all", emphasis: "quiet", isEnglish: true },
-  { start: 125.38, end: 130.1, text: "ただ ひと言 「疲れた」って", emphasis: "quiet" },
-  { start: 130.18, end: 133.6, text: "言えたら それでいい", emphasis: "big" },
+  { start: 125.38, end: 130.1, text: "ただ ひと言 「疲れた」って", accent: "「疲れた」", trick: "invert", emphasis: "quiet" },
+  { start: 130.18, end: 133.6, text: "言えたら それでいい", accent: "それでいい", emphasis: "big" },
 
   // Last Chorus
-  { start: 134.58, end: 137.05, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
-  { start: 137.1, end: 139.5, text: "弱いままで ここにいる", emphasis: "big" },
-  { start: 139.58, end: 142.5, text: "カッコ悪い 僕を見て", emphasis: "big" },
-  { start: 142.58, end: 148.4, text: "君が 笑ってくれた", emphasis: "big" },
-  { start: 148.58, end: 150.85, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
-  { start: 150.9, end: 153.55, text: "ひとりじゃ 弱いけど", emphasis: "big" },
-  { start: 153.6, end: 157.7, text: "君が 笑ってくれるなら", emphasis: "big" },
-  { start: 157.78, end: 164.1, text: "それだけで 強くなれる", emphasis: "hook" },
+  { start: 134.58, end: 137.05, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true, slam: true },
+  { start: 137.1, end: 139.5, text: "弱いままで ここにいる", accent: "ここにいる", emphasis: "big" },
+  { start: 139.58, end: 142.5, text: "カッコ悪い 僕を見て", accent: "カッコ悪い", emphasis: "big" },
+  { start: 142.58, end: 148.4, text: "君が 笑ってくれた", accent: "笑って", emphasis: "big" },
+  { start: 148.58, strongAt: 149.2, end: 150.85, text: "I'm not that strong, I know", emphasis: "hook", isEnglish: true },
+  { start: 150.9, end: 153.55, text: "ひとりじゃ 弱いけど", accent: "弱い", emphasis: "big" },
+  { start: 153.6, end: 157.7, text: "君が 笑ってくれるなら", accent: "笑って", emphasis: "big" },
+  { start: 157.78, end: 164.1, text: "それだけで 強くなれる", accent: "強くなれる", emphasis: "hook" },
 ];
 
 export function getSectionAt(t: number): { section: SectionSpec; progress: number } {

@@ -59,7 +59,9 @@ export const DynamicBackdrop: React.FC<{
   smoothRms: number;
   brightBg: number;
   impact: number;
-}> = ({ t, smoothRms, brightBg, impact }) => {
+  /** 背景の羽根が落ちた量（速さを積み上げた秒数）。渡すと速さが変わっても位置が跳ばず、枚数もなめらかに増減する */
+  fall?: number;
+}> = ({ t, smoothRms, brightBg, impact, fall }) => {
   const rotOuter = t * 7.5 + brightBg * 20;
   const rotMid = -(t * 12.0 + brightBg * 32);
   const rotInner = t * 18.0 + brightBg * 42;
@@ -188,9 +190,11 @@ export const DynamicBackdrop: React.FC<{
         style={{ position: "absolute", inset: 0 }}
       >
         {BG_FEATHERS.map((f) => {
-          const limit = Math.ceil(12 + brightBg * (BG_FEATHER_COUNT - 12));
+          const amount = 12 + brightBg * (BG_FEATHER_COUNT - 12);
+          const limit = Math.ceil(amount);
+          const appear = fall === undefined ? 1 : Math.min(1, amount - f.id);
           if (f.id >= limit) return null;
-          const y = ((f.y0 + t * f.speedY * (0.75 + brightBg * 0.55)) % 1240) - 80;
+          const y = ((f.y0 + (fall ?? t * (0.75 + brightBg * 0.55)) * f.speedY) % 1240) - 80;
           const x =
             ((f.x0 + t * f.speedX + Math.sin(t * 1.15 + f.phase) * 34) % 2040) - 60;
           const rot = t * f.rotSpeed + Math.sin(t * 1.4 + f.phase) * 22;
@@ -198,7 +202,7 @@ export const DynamicBackdrop: React.FC<{
             <g
               key={f.id}
               transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`}
-              opacity={(f.alpha * (0.62 + brightBg * 0.36)).toFixed(2)}
+              opacity={(f.alpha * (0.62 + brightBg * 0.36) * appear).toFixed(2)}
             >
               <path
                 d={`M 0 ${-f.size} C ${f.size * 0.42} ${-f.size * 0.35}, ${f.size * 0.32} ${

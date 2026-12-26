@@ -256,7 +256,7 @@ function getWingOpenAt(t: number): number {
 }
 
 /** サビの明るいグレー光カーブ（STRONGの瞬間から明るく持ち上げる） */
-function getBrightBgAt(t: number): number {
+export function getBrightBgAt(t: number): number {
   const keys: Array<[number, number]> = [
     [0.0, 0.0],
     [36.58, 0.0],
@@ -287,7 +287,7 @@ function getBrightBgAt(t: number): number {
 /**
  * 「I'm not that」ピックアップ暗幕 ＋ Break 後ろ姿黒→白後の完全暗幕（132.0s〜133.4s）！
  */
-function getPreDropDarkAt(t: number): number {
+export function getPreDropDarkAt(t: number): number {
   // Break の完全暗幕（後ろ姿が白に染まりきった直後に暗転 → 牙クローズアップが浮かぶ）
   if (t >= 131.9 && t < 135.84) {
     return interpolate(t, [131.9, 132.45, 135.7, 135.84], [0, 0.97, 0.97, 0], {
@@ -312,14 +312,14 @@ function getPreDropDarkAt(t: number): number {
 }
 
 /** ラスサビでSTRONGの瞬間に白い神へ覚醒するカーブ */
-function getWhiteModeAt(t: number): number {
+export function getWhiteModeAt(t: number): number {
   if (t < 135.78) return 0;
   if (t < 136.05) return easeInOut((t - 135.78) / 0.27);
   return 1;
 }
 
 /** サビで白く開く目カーブ */
-function getWhiteEyesAt(t: number): number {
+export function getWhiteEyesAt(t: number): number {
   const inChorus =
     (t >= 36.62 && t < 63.8) ||
     (t >= 90.5 && t < 119.6) ||
@@ -335,7 +335,7 @@ function getWhiteEyesAt(t: number): number {
 }
 
 /** 閉じ目カーブ（サビ中はマットな白目で開眼＋自然なまばたきのみ） */
-function getEyesClosedAt(t: number): number {
+export function getEyesClosedAt(t: number): number {
   const blinkCycle = t % 5.4;
   return blinkCycle > 5.24 ? Math.sin(((blinkCycle - 5.24) / 0.16) * Math.PI) : 0;
 }
@@ -714,10 +714,12 @@ const SceneVisual: React.FC<{ t: number }> = ({ t }) => {
 
 const renderScene = (t: number) => <SceneVisual t={t} />;
 
-export const ImNotThatStrong: React.FC = () => {
-  const frame = useCurrentFrame();
+/** scene を渡すと、歌詞や音はそのままで絵だけ差し替えられる（なめらか版 src/ImNotThatStrongFlow が使う） */
+export const ImNotThatStrong: React.FC<{ scene?: (t: number) => React.ReactNode }> = ({ scene = renderScene }) => {
   const { fps } = useVideoConfig();
-  const t = frame / fps;
+  const t = useCurrentFrame() / fps;
+  // 音データとノイズの刻みは30fps基準（60fpsで書き出しても同じ速さになる）
+  const frame = Math.floor(t * audioData.fps + 1e-6);
 
   const [fontHandle] = useState(() => delayRender("im-not-that-strong-fonts"));
   useEffect(() => {
@@ -767,7 +769,7 @@ export const ImNotThatStrong: React.FC = () => {
 
       <AbsoluteFill style={{ opacity: masterOpacity }}>
         {/* 背景＋イラスト（切替の瞬間はグリッチで前後の絵が入り乱れる） */}
-        <GlitchScene t={t} frame={frame} render={renderScene} />
+        <GlitchScene t={t} frame={frame} render={scene} />
 
         {/* 下部グラデーション */}
         <div
@@ -835,7 +837,7 @@ export const ImNotThatStrong: React.FC = () => {
         )}
 
         {/* ブレイク：巨大文字の叩きつけ＋白い女神のストロボ */}
-        <BreakSlam t={t} frame={frame} render={renderScene} />
+        <BreakSlam t={t} frame={frame} render={scene} />
 
         {/* タイポグラフィ・グリッチの歌詞 */}
         {activeLyric && (

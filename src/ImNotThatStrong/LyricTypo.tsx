@@ -7,13 +7,19 @@ import { LyricLine } from "./timeline";
 /**
  * タイポグラフィ・グリッチの歌詞。
  * - 文字はノイズ記号から「解読」されるように1文字ずつ現れる（RGBずれのゴースト付き）
- * - Aメロ：小さめ・静か。ときどきキーワードが大きくなり、1行に1回くらい小細工（文字が落ちる／反転／再スクランブル／ずれ）
- * - サビ：大きく、句ごとに叩きつける。キックでずれ、背後に巨大な輪郭文字が漂う
+ * - 通常の日本語：行末で左から順に文字を横に返し、ゴシックから明朝へ
+ * - サビ：歌い出しごとに手前へ押し出し、歌った部分は上段に残す
  * - 英語のフック：単語ごとに叩きつけ、STRONG はドロップの瞬間に大きく
  */
 
 const FONT_JP = "'INTS Glitch', 'INTS Shippori', serif";
 const FONT_EN = "'INTS Cormorant', Georgia, serif";
+const FONT_BACK = "'INTS Shippori', serif";
+
+// 最後の文字まで返ってから、明朝のまま余韻を残して消す（秒）
+const TURN = 0.30;
+const SWEEP = 0.27;
+const HOLD = 0.31;
 
 // 手前の日本語の歌詞は読みやすいゴシック。英語と背後の輪郭文字は上の FONT_JP / FONT_EN のまま
 const FRONT = {
@@ -39,11 +45,15 @@ interface Glyph {
   accent: boolean;
   /** 行頭からの出現秒 */
   at: number;
+  vertical: boolean;
+  windup: number;
+  /** RGBの各層で回転角を共有する */
+  turn: number;
 }
 
 const scrambleAt = (seed: string) => SCRAMBLE[Math.floor(random(seed) * SCRAMBLE.length)];
 
-function buildGlyphs(line: LyricLine, mode: Mode): Glyph[] {
+function buildGlyphs(line: LyricLine, mode: Mode, local: number): Glyph[] {
   const chars = Array.from(line.text);
   let aS = -1;
   let aE = -1;
@@ -56,51 +66,56 @@ function buildGlyphs(line: LyricLine, mode: Mode): Glyph[] {
   }
   let word = 0;
   const glyphs: Glyph[] = chars.map((ch, i) => {
-    const g: Glyph = { ch, i, word, accent: i >= aS && i < aE, at: 0 };
+    const g: Glyph = { ch, i, word, accent: i >= aS && i < aE, at: 0, turn: 0, vertical: false, windup: 0 };
     if (ch === " ") word++;
     return g;
   });
-  const nWords = word + 1;
-  const dur = line.end - line.start;
-
-  if (mode === "hookEn") {
-    // STRONG をドロップの瞬間に合わせ、前の単語はそこまでに均等に並べる
-    const words = line.text.split(" ");
-    const strongIdx = words.findIndex((w) => w.toLowerCase().startsWith("strong"));
-    const strongAt = line.strongAt !== undefined ? line.strongAt - line.start : dur * 0.5;
-    const before = Math.max(1, strongIdx);
-    const wordAt = words.map((_, w) => {
-      if (strongIdx < 0) return w * 0.22;
-      if (w < strongIdx) return (w / before) * Math.max(0.2, strongAt - 0.18);
-      if (w === strongIdx) return strongAt;
-      return strongAt + 0.42 + (w - strongIdx - 1) * 0.16;
-    });
-    glyphs.forEach((g) => (g.at = wordAt[g.word] + (g.i % 3) * 0.008));
-    if (strongIdx >= 0) glyphs.forEach((g) => (g.accent = g.word === strongIdx));
-  } else if (mode === "chorus") {
-    const step = Math.min(0.3, (dur * 0.45) / Math.max(1, nWords - 1));
-    let k = 0;
-    let lastWord = 0;
-    glyphs.forEach((g) => {
-      if (g.word !== lastWord) {
-        k = 0;
-        lastWord = g.word;
+  if (mode === "chorus" || mode === "hookEn") {
+    const cues = [line.start, ...(line.phraseAt ?? [])];
+    const active = cues.filter((at) => at <= line.start + local).length - 1;
+    const hook = mode === "hookEn";
+    // 英語は I'm not that / strong, / I know の3つのまとまりで見せる。
+    const first = hook ? (active < 3 ? 0 : active === 3 ? 3 : 4) : active;
+    const last = hook && active === 4 ? 5 : active;
+    const current = glyphs.filter((g) => g.word >= first && g.word <= last);
+    if (current[current.length - 1]?.ch === " ") current.pop();
+    const duration = (cues[active + 1] ?? line.end) - cues[active];
+    const hasAccent = current.some((g) => g.accent);
+    current.forEach((g, i) => {
+      g.at = cues[Math.min(g.word, active)] - line.start;
+      if (hook) {
+        g.accent = g.word === 3;
+        if (g.accent) g.ch = g.ch.toUpperCase();
+        return;
       }
-      g.at = g.word * step + k * 0.022;
-      k++;
+      if (duration < 0.95) return;
+      // 歌い出しの押し出しが収まってから、強調語だけを縦に回す。
+      const delay = i / Math.max(1, current.length - 1);
+      const start = Math.min(duration * 0.53, duration - 0.48);
+      const vertical = g.accent || !hasAccent;
+      turnGlyph(g, local - g.at - start - delay * (vertical ? 0.05 : 0.13),
+        Math.min(0.32, duration * 0.32), vertical);
     });
-  } else {
-    const stagger = mode === "quietEn" ? 0.05 : 0.042;
-    glyphs.forEach((g) => (g.at = g.i * stagger));
+    return current;
   }
+  glyphs.forEach((g) => {
+    g.at = g.i * (mode === "quietEn" ? 0.05 : 0.042);
+  });
   return glyphs;
+}
+
+function turnGlyph(g: Glyph, elapsed: number, duration: number, vertical: boolean) {
+  g.vertical = vertical;
+  g.turn = 90 * (1 - Math.cos(Math.PI * clamp01(elapsed / duration)));
+  if (vertical && elapsed < 0) {
+    g.windup = Math.sin(Math.PI * clamp01(1 + elapsed / 0.13));
+  }
 }
 
 function pickTrick(line: LyricLine, mode: Mode): Trick {
   if (line.trick) return line.trick;
-  if (mode === "hookEn" || mode === "quietEn") return "none";
+  if (mode !== "verse") return "none";
   const r = random(`ints-trick-${line.start}`);
-  if (mode === "chorus") return r < 0.35 ? "shift" : r < 0.6 ? "rescramble" : "none";
   return r < 0.22 ? "drop" : r < 0.42 ? "invert" : r < 0.6 ? "rescramble" : r < 0.75 ? "shift" : "none";
 }
 
@@ -129,14 +144,11 @@ const GlyphRow: React.FC<{
         if (g.ch === " ") return <span key={g.i} style={{ width: size * (isEn ? 0.32 : 0.5) }} />;
         const l = local - g.at;
         const shown = l >= 0;
-        const decoding = shown && l < decode;
+        const decoding = shown && l < decode && mode !== "chorus" && mode !== "hookEn";
         const rescr = trick === "rescramble" && trickOn > 0 && trickIdx.includes(g.i);
         const scr = decoding || rescr;
-        // 句の叩きつけ（サビとフック）：出た瞬間に大きく、すぐ戻る
-        const slam =
-          (mode === "chorus" || mode === "hookEn") && shown && l < 0.14 ? 1 - easeOut(l / 0.14) : 0;
-        const scale = 1 + slam * (g.accent ? 0.55 : 0.32);
-        let dy = 0;
+        const scale = 1 - 0.12 * g.windup;
+        let dy = size * 0.1 * g.windup;
         let rot = 0;
         if (trick === "drop" && trickIdx.includes(g.i)) {
           dy = trickOn * size * 0.42;
@@ -144,6 +156,10 @@ const GlyphRow: React.FC<{
         }
         const inverted = trick === "invert" && g.accent && trickOn > 0 && random(`ints-inv-${seed}-${k}`) > 0.35;
         const fg = color ?? (inverted ? "#0a0b10" : g.accent ? "#ffffff" : "rgba(244,246,252,0.95)");
+        // 真横で裏面に切り替え、鏡文字にせず正面へ戻す。
+        const back = g.turn >= 90;
+        const angle = back ? g.turn - 180 : g.turn;
+        const flip = angle ? ` perspective(${size * 4}px) rotate${g.vertical ? "X" : "Y"}(${angle}deg)` : "";
         return (
           <span
             key={g.i}
@@ -152,8 +168,8 @@ const GlyphRow: React.FC<{
               display: "inline-block",
               fontSize: size,
               lineHeight: 1.08,
-              transform: `translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
-              transformOrigin: "50% 85%",
+              transform: `translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})${flip}`,
+              transformOrigin: g.vertical ? "center" : "50% 85%",
               background: inverted && color === null ? "#f2f4fb" : undefined,
               boxShadow: inverted && color === null ? `0 0 18px ${PINK}` : undefined,
             }}
@@ -162,8 +178,12 @@ const GlyphRow: React.FC<{
             <span
               style={{
                 color: fg,
+                fontFamily: back ? FONT_BACK : undefined,
+                fontWeight: back ? 400 : undefined,
                 opacity: shown && !scr ? 1 : 0,
-                textShadow: inverted ? undefined : textShadow,
+                textShadow: g.windup > 0 && !color
+                  ? `0 ${-size * 0.14 * g.windup}px ${CYAN}, 0 ${size * 0.09 * g.windup}px ${PINK}, ${textShadow}`
+                  : inverted ? undefined : textShadow,
               }}
             >
               {g.ch}
@@ -212,7 +232,7 @@ export const LyricTypo: React.FC<{
       : chorus || line.emphasis === "hook"
       ? "chorus"
       : "verse";
-  const glyphs = buildGlyphs(line, mode);
+  const glyphs = buildGlyphs(line, mode, local);
   const trick = pickTrick(line, mode);
   const seed = `${line.start}`;
   const k = Math.floor(frame / 2);
@@ -229,24 +249,29 @@ export const LyricTypo: React.FC<{
       ? [pool[Math.floor(random(`ints-ti1-${seed}`) * pool.length)], pool[Math.floor(random(`ints-ti2-${seed}`) * pool.length)]]
       : [pool[Math.floor(random(`ints-ti-${seed}`) * pool.length)]];
 
-  // グリッチ量
-  const entry = local < 0.28 ? 1 - local / 0.28 : 0;
-  const lastAt = Math.max(...glyphs.map((g) => g.at));
-  let wordSlam = 0;
-  if (mode === "chorus" || mode === "hookEn") {
-    for (const g of glyphs) {
-      const l = local - g.at;
-      if (l >= 0 && l < 0.2) wordSlam = Math.max(wordSlam, 1 - l / 0.2);
+  if (mode === "verse") {
+    for (const glyph of glyphs) {
+      const special = glyph.accent || ((trick === "drop" || trick === "rescramble") && trickIdx.includes(glyph.i));
+      const delay = special ? SWEEP / 2 : SWEEP * glyph.i / Math.max(1, glyphs.length - 1);
+      turnGlyph(glyph, local - (dur - HOLD - TURN - SWEEP + delay), TURN, special);
     }
   }
-  const kick = chorus && (audioData.bass[frame] ?? 0) > 88 ? 0.4 : 0;
-  const shift = trick === "shift" ? trickOn : 0;
-  const exitP = clamp01((local - (dur - 0.24)) / 0.24);
-  const g = Math.max(entry * (local < lastAt + 0.2 ? 1 : 0.6), wordSlam * 0.8, kick, shift, extraGlitch, exitP);
 
-  const fontSize = mode === "hookEn" ? 122 : mode === "chorus" ? 70 : mode === "quietEn" ? 40 : 44;
-  const accentScale = mode === "hookEn" ? 1.45 : mode === "chorus" ? 1.32 : 1.42;
-  const bottom = mode === "hookEn" ? 96 : mode === "chorus" ? 92 : mode === "quietEn" ? 88 : 76;
+  const presence = mode === "chorus" || mode === "hookEn";
+  const lastAt = Math.max(...glyphs.map((g) => g.at));
+  const age = local - lastAt;
+  const entry = clamp01(1 - local / 0.28);
+  const shift = trick === "shift" ? trickOn : 0;
+  const fade = presence ? 0.09 : mode === "verse" ? 0.14 : 0.24;
+  const exitP = clamp01((local - (dur - fade)) / fade);
+  const kick = (audioData.bass[frame] ?? 0) > 88 ? 0.09 : 0;
+  const g = presence ? Math.max(0.27 * clamp01(1 - age / 0.14), kick)
+    : Math.max(entry, shift, extraGlitch, exitP);
+
+  const strong = mode === "hookEn" && accentIdx.length > 0;
+  const fontSize = mode === "hookEn" ? (strong ? 180 : 144) : mode === "chorus" ? 122 : mode === "quietEn" ? 40 : 48;
+  const accentScale = mode === "hookEn" ? 1 : mode === "chorus" ? 1.24 : 1.42;
+  const bottom = presence ? 92 : mode === "quietEn" ? 88 : 76;
   const isEnMode = mode === "hookEn" || mode === "quietEn";
   // 背後の輪郭文字はグリッチ明朝／Cormorant のまま、手前の歌詞は読みやすいゴシック
   const fontFamily = isEnMode ? FONT_EN : FONT_JP;
@@ -324,9 +349,14 @@ export const LyricTypo: React.FC<{
       stack
     );
 
-  // サビ：背後に巨大な輪郭文字と、左右に伸びる細いライン
-  const presence = mode === "chorus" || mode === "hookEn";
-  const lineIn = easeOut(local / 0.4);
+  // 1句ごとに奥から前へ。文字が読める状態で最大になり、少し戻って止まる。
+  const hit = strong ? 1.43 : accentIdx.length ? 1.28 : 1.17;
+  const zoom = age < 0.12
+    ? 0.62 + (hit - 0.62) * easeOut(age / 0.12)
+    : hit - (hit - 1) * easeOut((age - 0.12) / 0.26);
+  const phrase = glyphs.map((glyph) => glyph.ch).join("");
+  const previous = line.text.split(" ").slice(0, glyphs[0].word).join(" ");
+  const lineIn = easeOut(age / 0.28);
 
   return (
     <div
@@ -348,28 +378,39 @@ export const LyricTypo: React.FC<{
             position: "absolute",
             left: 0,
             right: 0,
-            bottom: fontSize * 0.55,
+            bottom: 0,
             display: "flex",
             justifyContent: "center",
             fontFamily,
             fontWeight: 600,
             // 画面幅（約1800px）に収まる大きさまで
             fontSize: Math.min(
-              fontSize * (mode === "hookEn" ? 1.7 : 2.0),
-              1780 / Math.max(1, Array.from(line.text).length * (mode === "hookEn" ? 0.5 : 1.04))
+              fontSize * 1.75,
+              1780 / Math.max(1, Array.from(phrase).length * (mode === "hookEn" ? 0.5 : 1.04))
             ),
             letterSpacing: mode === "hookEn" ? "0.02em" : "0.04em",
             color: "transparent",
             WebkitTextStroke: `1.2px rgba(255,255,255,${(0.16 + g * 0.18).toFixed(2)})`,
             whiteSpace: "nowrap",
             transform: `translateX(${((random(`ints-bg-${seed}-${k}`) - 0.5) * g * 40).toFixed(1)}px) scale(${(1 + local * 0.012).toFixed(4)})`,
-            opacity: easeOut(local / 0.25) * (1 - exitP),
+            opacity: 0.7 * (1 - easeOut(age / 0.52)),
           }}
         >
-          {line.text}
+          {phrase}
         </div>
       )}
-      <div style={{ position: "relative", transform: `translateX(${jitterX.toFixed(1)}px)` }}>{sliced}</div>
+      {presence && previous && (
+        <div style={{
+          position: "absolute", bottom: fontSize * accentScale * 1.25 + 24,
+          fontFamily: isEnMode ? FONT_EN : FONT_BACK, fontSize: isEnMode ? 68 : 54,
+          color: "#f4f6fc", letterSpacing: "0.12em", textShadow: shadow,
+          opacity: 0.87 * lineIn, transform: `translateY(${(1 - lineIn) * 18}px)`,
+        }}>{previous}</div>
+      )}
+      <div style={{
+        position: "relative",
+        transform: `translateX(${jitterX.toFixed(1)}px) scale(${presence ? zoom : 1})`,
+      }}>{sliced}</div>
       {presence ? (
         <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 18 }}>
           <div

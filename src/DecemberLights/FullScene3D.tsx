@@ -1,0 +1,1232 @@
+// December Lights — フル尺MV用 3D ステージ（@remotion/three + GLSL シェーダー）
+// v7 のリアル3D東京並木道（ビル・3枚クロス街路樹・街路灯・濡れた石畳反射・東京タワー遠景）
+// 人物は置かない「純粋な風景」専用（主人公は 16:9 アニメ絵カット側で見せる）
+// カメラ・灯り・雪はすべて songSec の純粋関数（Remotion の順不同レンダーでも同じ絵になる）
+import React, { useEffect, useMemo, useState } from "react";
+import * as THREE from "three";
+import { useThree } from "@react-three/fiber";
+import { ThreeCanvas } from "@remotion/three";
+import { continueRender, delayRender, staticFile } from "remotion";
+import {
+  type CamMode,
+  type Shot3D,
+  beatPulse,
+  clamp01,
+  easeInOut,
+  easeOut,
+  lerp,
+  lightsThresholdAt,
+  mulberry32,
+  smoothstep,
+  snowClock,
+} from "./fullData";
+
+/* ------------------------------------------------------------------ */
+/* 冬の夜空ドーム（ミッドナイトブルー＋地平線の街明かり＋星空）             */
+/* ------------------------------------------------------------------ */
+const WinterSky: React.FC<{ localSec: number; starBoost: number }> = ({ localSec, starBoost }) => {
+  const skyMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          uTime: { value: 0 },
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vWorldPos;
+          uniform float uTime;
+          void main() {
+            vec3 dir = normalize(vWorldPos);
+            float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
+            vec3 zenith = vec3(0.015, 0.028, 0.075);
+            vec3 mid = vec3(0.045, 0.075, 0.175);
+            vec3 horizon = vec3(0.16, 0.14, 0.24);
+            vec3 col = mix(horizon, mid, smoothstep(0.45, 0.68, h));
+            col = mix(col, zenith, smoothstep(0.62, 0.92, h));
+            // 並木道の奥（-Z方向）に温かい街明かりのグロー
+            float cityGlow = pow(max(0.0, -dir.z), 3.0) * smoothstep(0.35, 0.52, h) * (1.0 - smoothstep(0.52, 0.72, h));
+            col += vec3(0.45, 0.30, 0.14) * cityGlow * 0.85;
+            // 天頂付近に広がる澄んだ冬の夜空の淡い光帯（見上げた瞬間の解放感）
+            float band = exp(-pow((dir.x * 0.65 - dir.z * 0.35), 2.0) * 5.0) * smoothstep(0.58, 0.86, h);
+            col += vec3(0.10, 0.20, 0.42) * band * 0.75;
+            col += vec3(0.28, 0.22, 0.14) * pow(band, 2.0) * 0.45;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      }),
+    [],
+  );
+
+  const stars = useMemo(() => {
+    const r = mulberry32(1208);
+    const count = 420;
+    const pos = new Float32Array(count * 3);
+    const size = new Float32Array(count);
+    const phase = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      const theta = r() * Math.PI * 2;
+      const phi = r() * Math.PI * 0.44;
+      const rad = 145;
+      pos[i * 3] = rad * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = rad * Math.cos(phi) + 5;
+      pos[i * 3 + 2] = rad * Math.sin(phi) * Math.sin(theta) - 35;
+      size[i] = 1.6 + r() * 3.4;
+      phase[i] = r() * 6.28;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+    geo.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uBoost: { value: 1 } },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aPhase;
+        varying float vAlpha;
+        uniform float uTime;
+        uniform float uBoost;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = aSize * (280.0 / -mv.z) * (0.85 + uBoost * 0.25);
+          vAlpha = (0.45 + 0.55 * sin(uTime * 2.4 + aPhase)) * min(1.6, uBoost);
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float core = exp(-d * d * 24.0);
+          gl_FragColor = vec4(vec3(0.85, 0.93, 1.0), core * vAlpha);
+        }
+      `,
+    });
+    return { geo, mat };
+  }, []);
+
+  skyMat.uniforms.uTime.value = localSec;
+  stars.mat.uniforms.uTime.value = localSec;
+  stars.mat.uniforms.uBoost.value = starBoost;
+
+  return (
+    <group>
+      <mesh material={skyMat} position={[0, 0, -30]}>
+        <sphereGeometry args={[175, 24, 16]} />
+      </mesh>
+      <points geometry={stars.geo} material={stars.mat} frustumCulled={false} />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 街並み用の高精細テクスチャ（Codex 生成素材）                          */
+/* ------------------------------------------------------------------ */
+type EnvKey = "facade" | "pavement" | "tree" | "skyline";
+const ENV_FILES: Record<EnvKey, string> = {
+  facade: "tex_building_facade.png",
+  pavement: "tex_wet_pavement.png",
+  tree: "tex_tree_illum.png",
+  skyline: "tex_tokyo_skyline.png",
+};
+const ENV_KEYS = Object.keys(ENV_FILES) as EnvKey[];
+
+let cachedEnvTextures: Record<EnvKey, THREE.Texture> | null = null;
+const useEnvTextures = () => {
+  const [texs, setTexs] = useState<Record<EnvKey, THREE.Texture> | null>(cachedEnvTextures);
+  useEffect(() => {
+    if (cachedEnvTextures) {
+      setTexs(cachedEnvTextures);
+      return;
+    }
+    const handle = delayRender("december-lights-env-textures", { timeoutInMilliseconds: 60000 });
+    const loader = new THREE.TextureLoader();
+    Promise.all(
+      ENV_KEYS.map(
+        (key) =>
+          new Promise<[EnvKey, THREE.Texture]>((resolve, reject) => {
+            loader.load(
+              staticFile(`december-lights/${ENV_FILES[key]}`),
+              (t) => {
+                t.colorSpace = THREE.NoColorSpace;
+                t.anisotropy = 16;
+                t.generateMipmaps = true;
+                t.minFilter = THREE.LinearMipmapLinearFilter;
+                t.magFilter = THREE.LinearFilter;
+                const tiled = key === "facade" || key === "pavement";
+                t.wrapS = tiled ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+                t.wrapT = tiled ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+                t.needsUpdate = true;
+                resolve([key, t]);
+              },
+              undefined,
+              reject,
+            );
+          }),
+      ),
+    )
+      .then((entries) => {
+        cachedEnvTextures = Object.fromEntries(entries) as Record<EnvKey, THREE.Texture>;
+        setTexs(cachedEnvTextures);
+        continueRender(handle);
+      })
+      .catch((err) => {
+        console.error("Failed to load December Lights environment textures", err);
+        continueRender(handle);
+      });
+  }, []);
+  return texs;
+};
+
+/* ------------------------------------------------------------------ */
+/* 並木道のレイアウト（路面の反射シェーダーとも共有する定数）               */
+/* ------------------------------------------------------------------ */
+const FOG_COLOR = new THREE.Color(0.035, 0.063, 0.14);
+const FOG_DENSITY = 0.011;
+const WALL_X = 9.6; // 左右のビル正面（路面の幅 = 19.2m）
+const FACADE_TILE_W = 9.0; // ファサード 1 枚 = 幅 9m
+const FACADE_TILE_H = 13.5; //               高さ 13.5m（1F の扉が約 3.3m）
+const TREE_X = 5.8;
+const TREE_Z0 = 76;
+const TREE_STEP = 8;
+const TREE_COUNT = 25; // z = 76 〜 -116
+const LAMP_X = 4.6;
+const TREE_RIGHT_SHIFT = -2; // 右側の並木は 2m ずらして互い違いに
+const LAMP_SHIFT = 4; // 街路灯は街路樹と街路樹のちょうど中間
+
+const GLSL_FOG = `
+  uniform vec3 uFogColor;
+  uniform float uFogDensity;
+  uniform float uLightsThr;
+  // Bridge 前半：奥（z が小さい側）から順番に灯りが消える
+  float litAt(float z) { return mix(0.05, 1.0, smoothstep(uLightsThr - 5.0, uLightsThr + 5.0, z)); }
+  vec3 applyFog(vec3 col, vec3 worldPos) {
+    float d = length(worldPos - cameraPosition);
+    float f = 1.0 - exp(-pow(uFogDensity * d, 2.0));
+    return mix(col, uFogColor, clamp(f, 0.0, 1.0));
+  }
+`;
+
+// ファサード画像の縦方向の割り当て：1F ショーウィンドウ → オフィス階（繰り返し）→ 最上部のコーニス
+const GLSL_FACADE_V = `
+  float facadeV(float y, float tileH, float top) {
+    float yA = tileH * 0.486;
+    float band = tileH * 0.462;
+    float cap = tileH * 0.052;
+    if (y < yA) return y / tileH;
+    if (y > top - cap) return 0.948 + (y - (top - cap)) / tileH;
+    return 0.486 + fract((y - yA) / band) * 0.462;
+  }
+`;
+
+const fogUniforms = () => ({
+  uFogColor: { value: FOG_COLOR.clone() },
+  uFogDensity: { value: FOG_DENSITY },
+  uLightsThr: { value: -999 },
+});
+
+/* ------------------------------------------------------------------ */
+/* 濡れた石畳の並木道（タイル質感＋ショーウィンドウの映り込み＋光の筋）     */
+/* ------------------------------------------------------------------ */
+const WetAvenueRoad: React.FC<{ localSec: number; pulse: number; lightsThr: number; env: Record<EnvKey, THREE.Texture> }> = ({
+  localSec,
+  pulse,
+  lightsThr,
+  env,
+}) => {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uPulse: { value: 0 },
+          uPave: { value: env.pavement },
+          uFacade: { value: env.facade },
+          ...fogUniforms(),
+        },
+        vertexShader: `
+          varying vec3 vWorld;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorld = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vWorld;
+          uniform float uTime;
+          uniform float uPulse;
+          uniform sampler2D uPave;
+          uniform sampler2D uFacade;
+          ${GLSL_FOG}
+          ${GLSL_FACADE_V}
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+          float vnoise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+          }
+
+          // 光源 L の濡れ路面への映り込み：カメラ→鏡像点の線と地面の交点を中心に、視線方向へ伸びる光の筋
+          float streak(vec3 L, vec3 C, vec2 P, float across) {
+            float t = C.y / (C.y + L.y);
+            vec2 Q = C.xz + (L.xz - C.xz) * t;
+            vec2 dir = normalize(L.xz - C.xz + vec2(1e-4));
+            float dC = length(Q - C.xz);
+            vec2 d = P - Q;
+            float a = dot(d, dir);
+            vec2 perp = d - dir * a;
+            float sAlong = 0.35 + dC * 0.26;
+            float sAcross = across + dC * 0.015;
+            return exp(-a * a / (sAlong * sAlong) - dot(perp, perp) / (sAcross * sAcross));
+          }
+
+          void main() {
+            vec3 P = vWorld;
+            vec3 C = cameraPosition;
+
+            // 石畳（1 タイル = 3.6m 四方に 6×6 枚 → 石 1 枚 60cm）
+            vec3 pave = texture2D(uPave, P.xz / 3.6).rgb;
+            float lum = dot(pave, vec3(0.299, 0.587, 0.114));
+            float joint = smoothstep(0.025, 0.085, lum); // 目地は映り込みが切れる
+            vec3 col = pave * vec3(0.62, 0.64, 0.74);
+
+            // 雪解けの水たまり（低周波ノイズ）＝ 濡れ具合
+            float wet = 0.5 + 0.5 * smoothstep(0.32, 0.72, vnoise(P.xz * 0.21 + 3.1));
+            wet *= joint;
+
+            vec3 V = normalize(C - P);
+            float fres = 0.03 + 0.97 * pow(1.0 - clamp(V.y, 0.0, 1.0), 5.0);
+
+            // 冷たい夜空の映り込み（遠くほど強い）
+            col += vec3(0.07, 0.10, 0.22) * fres * wet * 0.9;
+
+            // 左右のショーウィンドウ・ビル正面の映り込み（実際のファサード画像を鏡面サンプリング）
+            vec3 R = vec3(-V.x, V.y, -V.z);
+            float ripple = (vnoise(P.xz * 3.3 + uTime * 0.35) - 0.5) * 0.06;
+            R.x += ripple;
+            if (abs(R.x) > 0.02) {
+              float wallX = sign(R.x) * ${WALL_X.toFixed(2)};
+              float s = (wallX - P.x) / R.x;
+              if (s > 0.0) {
+                float hitY = R.y * s;
+                float hitZ = P.z + R.z * s;
+                if (hitY < 22.0) {
+                  float u = (hitZ / ${FACADE_TILE_W.toFixed(2)}) * (wallX > 0.0 ? 1.0 : -1.0);
+                  vec3 fac = texture2D(uFacade, vec2(u, facadeV(hitY, ${FACADE_TILE_H.toFixed(2)}, 22.0)), 2.5).rgb;
+                  float near = exp(-s * 0.035);
+                  col += fac * fac * 1.15 * fres * wet * near;
+                }
+              }
+            }
+
+            // 街路樹イルミネーションと街路灯の金色の光の筋＋足元の光だまり
+            vec3 gold = vec3(1.0, 0.72, 0.30);
+            vec3 lampCol = vec3(1.0, 0.82, 0.52);
+            float treeRef = 0.0;
+            float lampRef = 0.0;
+            float pool = 0.0;
+            for (int i = 0; i < ${TREE_COUNT}; i++) {
+              float zl = ${TREE_Z0.toFixed(1)} - float(i) * ${TREE_STEP.toFixed(1)};
+              float zr = zl + ${TREE_RIGHT_SHIFT.toFixed(1)};
+              if (abs(zl - P.z) > 70.0) continue;
+              float kl = litAt(zl);
+              float kr = litAt(zr);
+              float kll = litAt(zl + ${LAMP_SHIFT.toFixed(1)});
+              float klr = litAt(zr + ${LAMP_SHIFT.toFixed(1)});
+              treeRef += streak(vec3(-${TREE_X.toFixed(2)}, 4.6, zl), C, P.xz, 0.85) * kl;
+              treeRef += streak(vec3(${TREE_X.toFixed(2)}, 4.6, zr), C, P.xz, 0.85) * kr;
+              lampRef += streak(vec3(-${LAMP_X.toFixed(2)}, 3.45, zl + ${LAMP_SHIFT.toFixed(1)}), C, P.xz, 0.16) * kll;
+              lampRef += streak(vec3(${LAMP_X.toFixed(2)}, 3.45, zr + ${LAMP_SHIFT.toFixed(1)}), C, P.xz, 0.16) * klr;
+              vec2 dl = P.xz - vec2(-${TREE_X.toFixed(2)}, zl);
+              vec2 dr = P.xz - vec2(${TREE_X.toFixed(2)}, zr);
+              pool += exp(-dot(dl, dl) / 7.0) * kl + exp(-dot(dr, dr) / 7.0) * kr;
+              vec2 ll = P.xz - vec2(-${LAMP_X.toFixed(2)}, zl + ${LAMP_SHIFT.toFixed(1)});
+              vec2 lr = P.xz - vec2(${LAMP_X.toFixed(2)}, zr + ${LAMP_SHIFT.toFixed(1)});
+              pool += (exp(-dot(ll, ll) / 3.2) * kll + exp(-dot(lr, lr) / 3.2) * klr) * 0.8;
+            }
+            // 重なった筋が白飛びしないよう柔らかく頭打ちにする
+            treeRef = treeRef / (1.0 + treeRef * 0.9);
+            lampRef = lampRef / (1.0 + lampRef * 0.6);
+            pool = pool / (1.0 + pool * 0.5);
+            float shimmer = 0.78 + 0.22 * vnoise(vec2(P.x * 6.0, P.z * 1.4) + uTime * 0.6);
+            col += gold * treeRef * (0.40 + uPulse * 0.12) * wet * shimmer * (0.35 + fres);
+            col += lampCol * lampRef * 0.8 * wet * shimmer * (0.35 + fres);
+            col += pave * vec3(1.0, 0.74, 0.40) * pool * 1.15;
+
+            // 石畳表面の細かなキラメキ（濡れた粒）
+            float sparkle = pow(hash(floor(P.xz * 70.0)), 90.0) * (pool + treeRef) * joint;
+            col += vec3(1.0, 0.9, 0.7) * sparkle * 0.35;
+
+            col = applyFog(col, P);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      }),
+    [env],
+  );
+
+  mat.uniforms.uTime.value = localSec;
+  mat.uniforms.uPulse.value = pulse;
+  mat.uniforms.uLightsThr.value = lightsThr;
+
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -25]} material={mat}>
+      <planeGeometry args={[WALL_X * 2 + 0.4, 300]} />
+    </mesh>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 丸の内／表参道風のビル街（高精細ファサードを歪みなく貼った 3D ビル）      */
+/* ------------------------------------------------------------------ */
+const FACADE_FRAGMENT = `
+  varying vec3 vWorld;
+  varying vec3 vN;
+  uniform sampler2D uFacade;
+  uniform float uTop;
+  uniform float uSide;
+  uniform vec3 uTint;
+  uniform float uPulse;
+  ${GLSL_FOG}
+  ${GLSL_FACADE_V}
+  void main() {
+    vec3 n = normalize(vN);
+    vec3 col;
+    if (n.y > 0.5) {
+      // 屋上：夜空に溶ける暗い面
+      col = vec3(0.016, 0.022, 0.048);
+    } else {
+      float u;
+      float shade = 1.0;
+      if (abs(n.x) > 0.5) {
+        // 並木道に面した正面（路面の映り込みと同じ割り当て）
+        u = (vWorld.z / ${FACADE_TILE_W.toFixed(2)}) * uSide;
+      } else {
+        // 建物の妻側：同じ素材を少し暗く
+        u = (vWorld.x / ${FACADE_TILE_W.toFixed(2)}) * (n.z > 0.0 ? 1.0 : -1.0);
+        shade = 0.5;
+      }
+      vec3 t = texture2D(uFacade, vec2(u, facadeV(vWorld.y, ${FACADE_TILE_H.toFixed(2)}, uTop))).rgb;
+      // 夜の色調：外壁の石は青く沈め、窓の灯り（明部）は温かく残す
+      float l = dot(t, vec3(0.299, 0.587, 0.114));
+      float lit = litAt(vWorld.z);
+      vec3 night = mix(vec3(0.42, 0.47, 0.66), vec3(1.0, 0.95, 0.86), smoothstep(0.35, 0.85, l) * lit);
+      t *= mix(0.45, 1.0, lit);
+      col = t * night * uTint * shade;
+      // 上層ほど暗く（地上のイルミネーションの照り返しが届かない）
+      col *= mix(1.0, 0.62, smoothstep(9.0, 34.0, vWorld.y));
+      // 1F 付近は並木のシャンパンゴールドの照り返し
+      col += t * vec3(0.16, 0.10, 0.03) * (1.0 - smoothstep(0.0, 7.0, vWorld.y)) * (1.0 + uPulse * 0.3) * lit;
+      // コーニス（屋上の縁）に細い光
+      col += vec3(0.25, 0.20, 0.13) * smoothstep(uTop - 0.25, uTop - 0.05, vWorld.y) * shade;
+    }
+    col = applyFog(col, vWorld);
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
+const FACADE_VERTEX = `
+  varying vec3 vWorld;
+  varying vec3 vN;
+  void main() {
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vWorld = wp.xyz;
+    vN = normalize(mat3(modelMatrix) * normal);
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }
+`;
+
+const CityBuildings: React.FC<{ pulse: number; lightsThr: number; env: Record<EnvKey, THREE.Texture> }> = ({ pulse, lightsThr, env }) => {
+  const blocks = useMemo(() => {
+    const r = mulberry32(31207);
+    const out: Array<{ side: number; z0: number; len: number; top: number; depth: number; tint: THREE.Color }> = [];
+    const yA = FACADE_TILE_H * 0.486;
+    const band = FACADE_TILE_H * 0.462;
+    const cap = FACADE_TILE_H * 0.052;
+    for (const side of [-1, 1]) {
+      // ファサードの継ぎ目が路面の映り込みと揃うよう、ビルの区切りは 9m グリッド上に置く
+      let z = 99; // +Z 側の端（= 11 タイル）
+      while (z > -126) {
+        const tiles = r() < 0.55 ? 2 : 3;
+        const len = tiles * FACADE_TILE_W;
+        const far = z < -50 ? 1 : 0;
+        const bands = far ? (r() < 0.7 ? 2 : 3) : 2 + Math.floor(r() * 3); // 奥のビルは低めにして東京タワーを見せる
+        const top = yA + bands * band + cap;
+        const warm = r();
+        const tint = new THREE.Color(1.0, 0.97 + warm * 0.03, 0.94 + (1 - warm) * 0.08);
+        out.push({ side, z0: z - len, len, top, depth: 14 + r() * 6, tint });
+        z -= len;
+      }
+    }
+    return out;
+  }, []);
+
+  const mats = useMemo(
+    () =>
+      blocks.map(
+        (b) =>
+          new THREE.ShaderMaterial({
+            uniforms: {
+              uFacade: { value: env.facade },
+              uTop: { value: b.top },
+              uSide: { value: b.side > 0 ? 1 : -1 },
+              uTint: { value: b.tint },
+              uPulse: { value: 0 },
+              ...fogUniforms(),
+            },
+            vertexShader: FACADE_VERTEX,
+            fragmentShader: FACADE_FRAGMENT,
+          }),
+      ),
+    [blocks, env],
+  );
+  for (const m of mats) {
+    m.uniforms.uPulse.value = pulse;
+    m.uniforms.uLightsThr.value = lightsThr;
+  }
+
+  return (
+    <group>
+      {blocks.map((b, i) => (
+        <mesh
+          key={i}
+          material={mats[i]}
+          position={[b.side * (WALL_X + b.depth / 2), b.top / 2, b.z0 + b.len / 2]}
+        >
+          <boxGeometry args={[b.depth, b.top, b.len]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 3D イルミネーション街路樹（高精細テクスチャ × 3 枚のクロスプレーン）      */
+/*  黒背景はシェーダーで抜き、幹の暗い色は「覆い」として残す（前乗算合成）   */
+/* ------------------------------------------------------------------ */
+const TREE_TEX = { w: 1024, h: 1536, top: 90, bottom: 1390 };
+
+const TREE_FRAGMENT = `
+  varying vec2 vUv;
+  varying vec3 vWorld;
+  varying vec3 vN;
+  uniform sampler2D uTree;
+  uniform float uPulse;
+  uniform float uTime;
+  uniform float uSeed;
+  ${GLSL_FOG}
+  void main() {
+    vec3 t = texture2D(uTree, vUv).rgb;
+    float m = max(t.r, max(t.g, t.b));
+    // 背景は完全な #000 → 0。幹の暗い樹皮（約 0.14）は覆いとして残す
+    float occ = smoothstep(0.012, 0.09, m);
+    if (occ < 0.004) discard;
+    // 板を真横から見たときの細い線を消す（3 枚のうち正面寄りの板が主役になる）
+    vec3 V = normalize(cameraPosition - vWorld);
+    float facing = smoothstep(0.08, 0.42, abs(dot(V, normalize(vN))));
+    // LED のきらめき：明るい粒だけをゆっくり明滅
+    float led = smoothstep(0.55, 0.95, m);
+    float tw = 0.88 + 0.12 * sin(uTime * 2.6 + uSeed * 7.0 + vUv.y * 40.0 + vUv.x * 23.0);
+    float lit = litAt(vWorld.z);
+    vec3 col = t * (1.0 + led * (tw - 1.0 + uPulse * 0.18)) * 1.08;
+    col = mix(t * vec3(0.10, 0.11, 0.14) * occ, col, lit);
+    // フォグ：前乗算なので覆いの分だけフォグ色を足す
+    float d = length(vWorld - cameraPosition);
+    float f = clamp(1.0 - exp(-pow(uFogDensity * d, 2.0)), 0.0, 1.0);
+    col = mix(col, uFogColor * occ, f);
+    float a = occ * facing * 0.94;
+    gl_FragColor = vec4(col * facing, a);
+  }
+`;
+
+const TREE_VERTEX = `
+  varying vec2 vUv;
+  varying vec3 vWorld;
+  varying vec3 vN;
+  void main() {
+    vUv = uv;
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vWorld = wp.xyz;
+    vN = mat3(modelMatrix) * normal;
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }
+`;
+
+const IlluminationAvenue: React.FC<{ localSec: number; pulse: number; lightsThr: number; env: Record<EnvKey, THREE.Texture> }> = ({
+  localSec,
+  pulse,
+  lightsThr,
+  env,
+}) => {
+  const { trees, lamps, bulbGeo, bulbMat, haloGeo, haloMat } = useMemo(() => {
+    const r = mulberry32(202612);
+    const trs: Array<{ x: number; z: number; h: number; yaw: number; seed: number }> = [];
+    const lps: Array<{ x: number; z: number }> = [];
+    for (let i = 0; i < TREE_COUNT; i++) {
+      const zl = TREE_Z0 - i * TREE_STEP;
+      const zr = zl + TREE_RIGHT_SHIFT;
+      trs.push({ x: -TREE_X, z: zl, h: 7.2 + r() * 1.0, yaw: r() * Math.PI, seed: r() });
+      trs.push({ x: TREE_X, z: zr, h: 7.2 + r() * 1.0, yaw: r() * Math.PI, seed: r() });
+      lps.push({ x: -LAMP_X, z: zl + LAMP_SHIFT });
+      lps.push({ x: LAMP_X, z: zr + LAMP_SHIFT });
+    }
+
+    // 枝先に散る立体 LED（テクスチャの板の間を埋めて、どの角度からも厚みが出るように）
+    const bulbsPerTree = 30;
+    const total = trs.length * bulbsPerTree;
+    const pos = new Float32Array(total * 3);
+    const col = new Float32Array(total * 3);
+    const size = new Float32Array(total);
+    const phase = new Float32Array(total);
+    let idx = 0;
+    for (const tr of trs) {
+      for (let k = 0; k < bulbsPerTree; k++) {
+        const ang = r() * Math.PI * 2;
+        const hN = r();
+        const crown = Math.sin(Math.min(1, hN * 1.15) * Math.PI * 0.92 + 0.15); // 樹冠のふくらみ
+        const rad = (0.35 + Math.pow(r(), 0.6) * 2.25) * crown;
+        pos[idx * 3] = tr.x + Math.cos(ang) * rad;
+        pos[idx * 3 + 1] = tr.h * 0.42 + hN * tr.h * 0.55;
+        pos[idx * 3 + 2] = tr.z + Math.sin(ang) * rad;
+        const pick = r();
+        const c = pick < 0.86 ? [1.0, 0.84, 0.5] : pick < 0.95 ? [1.0, 0.66, 0.3] : [0.6, 0.85, 1.0];
+        col[idx * 3] = c[0];
+        col[idx * 3 + 1] = c[1];
+        col[idx * 3 + 2] = c[2];
+        size[idx] = 1.4 + r() * 2.2;
+        phase[idx] = r() * 6.283;
+        idx++;
+      }
+    }
+    const bGeo = new THREE.BufferGeometry();
+    bGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    bGeo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+    bGeo.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+    bGeo.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+    const bMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uPulse: { value: 0 }, uLightsThr: { value: -999 } },
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aPhase;
+        uniform float uLightsThr;
+        varying vec3 vColor;
+        varying float vAlpha;
+        uniform float uTime;
+        uniform float uPulse;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float dist = max(1.5, -mv.z);
+          gl_PointSize = clamp(aSize * (120.0 / dist) * (1.0 + uPulse * 0.16), 1.5, 40.0);
+          vColor = aColor;
+          vAlpha = (0.55 + 0.45 * sin(uTime * 3.1 + aPhase)) * smoothstep(110.0, 30.0, dist)
+            * smoothstep(uLightsThr - 5.0, uLightsThr + 5.0, position.z);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float core = exp(-d * d * 30.0);
+          float halo = exp(-d * d * 7.0) * 0.35;
+          gl_FragColor = vec4(vColor * (1.2 * core + halo), (core + halo) * vAlpha);
+        }
+      `,
+    });
+
+    // 街路灯ランタンの柔らかな光暈
+    const hPos = new Float32Array(lps.length * 3);
+    lps.forEach((l, i) => {
+      hPos[i * 3] = l.x;
+      hPos[i * 3 + 1] = 3.45;
+      hPos[i * 3 + 2] = l.z;
+    });
+    const hGeo = new THREE.BufferGeometry();
+    hGeo.setAttribute("position", new THREE.BufferAttribute(hPos, 3));
+    const hMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uPulse: { value: 0 }, uLightsThr: { value: -999 } },
+      vertexShader: `
+        varying float vFade;
+        uniform float uPulse;
+        uniform float uLightsThr;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float dist = max(1.0, -mv.z);
+          gl_PointSize = clamp(260.0 / dist * (1.0 + uPulse * 0.08), 3.0, 220.0);
+          vFade = smoothstep(120.0, 20.0, dist) * smoothstep(uLightsThr - 5.0, uLightsThr + 5.0, position.z);
+        }
+      `,
+      fragmentShader: `
+        varying float vFade;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float g = exp(-d * d * 6.0) * 0.55 + exp(-d * d * 40.0) * 0.6;
+          gl_FragColor = vec4(vec3(1.0, 0.80, 0.50) * g * vFade, 1.0);
+        }
+      `,
+    });
+
+    return { trees: trs, lamps: lps, bulbGeo: bGeo, bulbMat: bMat, haloGeo: hGeo, haloMat: hMat };
+  }, []);
+
+  const treeMats = useMemo(
+    () =>
+      trees.map(
+        (tr) =>
+          new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            blending: THREE.CustomBlending,
+            blendEquation: THREE.AddEquation,
+            blendSrc: THREE.OneFactor,
+            blendDst: THREE.OneMinusSrcAlphaFactor,
+            uniforms: {
+              uTree: { value: env.tree },
+              uPulse: { value: 0 },
+              uTime: { value: 0 },
+              uSeed: { value: tr.seed },
+              ...fogUniforms(),
+            },
+            vertexShader: TREE_VERTEX,
+            fragmentShader: TREE_FRAGMENT,
+          }),
+      ),
+    [trees, env],
+  );
+  for (const m of treeMats) {
+    m.uniforms.uPulse.value = pulse;
+    m.uniforms.uTime.value = localSec;
+    m.uniforms.uLightsThr.value = lightsThr;
+  }
+  bulbMat.uniforms.uLightsThr.value = lightsThr;
+  haloMat.uniforms.uLightsThr.value = lightsThr;
+  bulbMat.uniforms.uTime.value = localSec;
+  bulbMat.uniforms.uPulse.value = pulse;
+  haloMat.uniforms.uPulse.value = pulse;
+
+  // 板の寸法：テクスチャ内の樹の高さ（上端 90px〜根元 1390px）を tr.h m に合わせる
+  const contentPx = TREE_TEX.bottom - TREE_TEX.top;
+
+  return (
+    <group>
+      {trees.map((tr, i) => {
+        const mPerPx = tr.h / contentPx;
+        const ph = TREE_TEX.h * mPerPx;
+        const pw = TREE_TEX.w * mPerPx;
+        const cy = ph / 2 - (TREE_TEX.h - TREE_TEX.bottom) * mPerPx;
+        return (
+          <group key={i} position={[tr.x, 0, tr.z]} rotation={[0, tr.yaw, 0]}>
+            {[0, 1, 2].map((k) => (
+              <mesh
+                key={k}
+                material={treeMats[i]}
+                position={[0, cy, 0]}
+                rotation={[0, (k * Math.PI) / 3, 0]}
+                scale={[k === 1 ? -1 : 1, 1, 1]}
+              >
+                <planeGeometry args={[pw, ph]} />
+              </mesh>
+            ))}
+          </group>
+        );
+      })}
+
+      {/* 枝先の立体 LED */}
+      <points geometry={bulbGeo} material={bulbMat} frustumCulled={false} renderOrder={15} />
+
+      {/* クラシックな街路灯（黒いポール＋暖かく灯るランタン） */}
+      {lamps.map((l, i) => (
+        <group key={i} position={[l.x, 0, l.z]}>
+          <mesh position={[0, 0.25, 0]}>
+            <cylinderGeometry args={[0.11, 0.15, 0.5, 12]} />
+            <meshBasicMaterial color="#0d0f15" />
+          </mesh>
+          <mesh position={[0, 1.65, 0]}>
+            <cylinderGeometry args={[0.045, 0.065, 3.0, 10]} />
+            <meshBasicMaterial color="#12141b" />
+          </mesh>
+          <mesh position={[0, 3.18, 0]}>
+            <cylinderGeometry args={[0.1, 0.07, 0.1, 10]} />
+            <meshBasicMaterial color="#1a1c24" />
+          </mesh>
+          {/* ガラスの火袋（中が温かく発光） */}
+          <mesh position={[0, 3.45, 0]}>
+            <cylinderGeometry args={[0.15, 0.12, 0.44, 8]} />
+            <meshBasicMaterial color={lampGlass(l.z, lightsThr)} toneMapped={false} />
+          </mesh>
+          {/* 笠 */}
+          <mesh position={[0, 3.74, 0]}>
+            <coneGeometry args={[0.24, 0.2, 8]} />
+            <meshBasicMaterial color="#14161d" />
+          </mesh>
+          <mesh position={[0, 3.88, 0]}>
+            <sphereGeometry args={[0.035, 8, 8]} />
+            <meshBasicMaterial color="#14161d" />
+          </mesh>
+        </group>
+      ))}
+      <points geometry={haloGeo} material={haloMat} frustumCulled={false} renderOrder={16} />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 並木道の先に輝く東京タワーの夜景（下端・左右・上端をフェードで馴染ませる） */
+/* ------------------------------------------------------------------ */
+const SKYLINE_W = 190;
+const SKYLINE_H = SKYLINE_W * (936 / 1664);
+const SKYLINE_Z = -178;
+const SKYLINE_BOTTOM = -3.0;
+
+const TokyoSkyline: React.FC<{ pulse: number; lit: number; env: Record<EnvKey, THREE.Texture> }> = ({ pulse, lit, env }) => {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        fog: false,
+        uniforms: { uSky: { value: env.skyline }, uPulse: { value: 0 }, uLit: { value: 1 }, uFogColor: { value: FOG_COLOR.clone() } },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec2 vUv;
+          uniform sampler2D uSky;
+          uniform float uPulse;
+          uniform float uLit;
+          uniform vec3 uFogColor;
+          void main() {
+            vec3 t = texture2D(uSky, vUv).rgb;
+            t = mix(t * mix(0.25, 1.0, smoothstep(0.75, 1.0, vUv.y * 2.0)), t, uLit);
+            // 遠景の大気：わずかにフォグ色へ寄せて手前の並木と空気感を揃える
+            vec3 col = mix(t, uFogColor * 1.8, 0.16);
+            // 東京タワー周辺の明部だけビートでほんのり呼吸
+            float l = dot(t, vec3(0.299, 0.587, 0.114));
+            col *= 1.0 + smoothstep(0.45, 0.9, l) * uPulse * 0.12;
+            float a = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x);
+            a *= 1.0 - smoothstep(0.5, 0.86, vUv.y); // 星空部分は空ドームへ溶かす
+            a *= smoothstep(0.0, 0.03, vUv.y);
+            gl_FragColor = vec4(col, a);
+          }
+        `,
+      }),
+    [env],
+  );
+  mat.uniforms.uPulse.value = pulse;
+  mat.uniforms.uLit.value = lit;
+  return (
+    <mesh position={[0, SKYLINE_BOTTOM + SKYLINE_H / 2, SKYLINE_Z]} material={mat} renderOrder={-1}>
+      <planeGeometry args={[SKYLINE_W, SKYLINE_H]} />
+    </mesh>
+  );
+};
+/* ------------------------------------------------------------------ */
+/* 多層 3D 玉ボケ＆冬の光粒（前ボケがカメラ横を駆け抜ける圧倒的立体感）      */
+/* ------------------------------------------------------------------ */
+const BokehParticles: React.FC<{ localSec: number; pulse: number }> = ({ localSec, pulse }) => {
+  const { geo, mat } = useMemo(() => {
+    const r = mulberry32(9912);
+    const count = 320;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const size = new Float32Array(count);
+    const speed = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (r() - 0.5) * 22;
+      pos[i * 3 + 1] = 0.4 + r() * 11.5;
+      pos[i * 3 + 2] = 40 - r() * 145;
+      const warm = r() < 0.68;
+      col[i * 3] = warm ? 1.0 : 0.55;
+      col[i * 3 + 1] = warm ? 0.82 : 0.85;
+      col[i * 3 + 2] = warm ? 0.46 : 1.0;
+      size[i] = 6.0 + Math.pow(r(), 2.0) * 28.0;
+      speed[i] = 0.4 + r() * 1.2;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+    g.setAttribute("aSpeed", new THREE.BufferAttribute(speed, 1));
+
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uPulse: { value: 0 } },
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aSize;
+        attribute float aSpeed;
+        varying vec3 vColor;
+        varying float vAlpha;
+        uniform float uTime;
+        uniform float uPulse;
+        void main() {
+          vec3 p = position;
+          p.y += sin(uTime * aSpeed + p.z * 0.2) * 0.45;
+          p.x += cos(uTime * aSpeed * 0.7 + p.y) * 0.35;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float dist = max(1.2, -mv.z);
+          gl_PointSize = clamp(aSize * (52.0 / dist) * (1.0 + uPulse * 0.14), 3.0, 140.0);
+          vColor = aColor;
+          vAlpha = smoothstep(90.0, 18.0, dist) * (0.28 + 0.18 * sin(uTime * 2.2 + p.x));
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          // 劇場版アニメ風のやわらかい玉ボケ（わずかに縁が明るい）
+          float disc = 1.0 - smoothstep(0.36, 0.5, d);
+          float rim = smoothstep(0.28, 0.44, d) * (1.0 - smoothstep(0.44, 0.5, d));
+          gl_FragColor = vec4(vColor, (disc * 0.65 + rim * 0.45) * vAlpha);
+        }
+      `,
+    });
+    return { geo: g, mat: m };
+  }, []);
+
+  mat.uniforms.uTime.value = localSec;
+  mat.uniforms.uPulse.value = pulse;
+
+  return <points geometry={geo} material={mat} frustumCulled={false} renderOrder={25} />;
+};
+
+/* ------------------------------------------------------------------ */
+/* ロマンチックに舞い降りる 3D 粉雪（主人公の周りをスローモーションで漂う） */
+/* ------------------------------------------------------------------ */
+const RomanticSnowfall: React.FC<{ localSec: number }> = ({ localSec }) => {
+  const { geo, mat } = useMemo(() => {
+    const r = mulberry32(1225);
+    const count = 380;
+    const pos = new Float32Array(count * 3);
+    const size = new Float32Array(count);
+    const speed = new Float32Array(count);
+    const phase = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (r() - 0.5) * 18;
+      pos[i * 3 + 1] = r() * 14;
+      pos[i * 3 + 2] = 6 - r() * 34;
+      size[i] = 2.4 + Math.pow(r(), 1.8) * 7.5;
+      speed[i] = 0.45 + r() * 0.65;
+      phase[i] = r() * 6.283;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+    g.setAttribute("aSpeed", new THREE.BufferAttribute(speed, 1));
+    g.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aSpeed;
+        attribute float aPhase;
+        varying float vAlpha;
+        uniform float uTime;
+        void main() {
+          vec3 p = position;
+          p.y = mod(p.y - uTime * aSpeed, 14.0);
+          p.x += sin(uTime * 0.85 + aPhase) * 0.55;
+          p.z += cos(uTime * 0.65 + aPhase) * 0.35;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float dist = max(1.0, -mv.z);
+          gl_PointSize = clamp(aSize * (34.0 / dist), 2.0, 26.0);
+          vAlpha = smoothstep(32.0, 4.0, dist) * (0.45 + 0.35 * sin(uTime * 1.9 + aPhase));
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float soft = exp(-d * d * 12.0);
+          gl_FragColor = vec4(vec3(0.96, 0.97, 1.0), soft * vAlpha);
+        }
+      `,
+    });
+    return { geo: g, mat: m };
+  }, []);
+
+  mat.uniforms.uTime.value = localSec;
+  return <points geometry={geo} material={mat} frustumCulled={false} renderOrder={26} />;
+};
+
+/* ------------------------------------------------------------------ */
+/* 街路灯の火袋の色（消灯タイムラプス対応）                               */
+/* ------------------------------------------------------------------ */
+const LAMP_ON = new THREE.Color("#ffd89a");
+const LAMP_OFF = new THREE.Color("#2a2c33");
+const lampGlass = (z: number, thr: number): THREE.Color => {
+  const k = smoothstep(thr - 5, thr + 5, z);
+  return LAMP_OFF.clone().lerp(LAMP_ON, k);
+};
+
+/* ------------------------------------------------------------------ */
+/* 上空から見たときの街の絨毯（ビル街の外側を暗い夜景で埋める）           */
+/* ------------------------------------------------------------------ */
+const CityCarpet: React.FC<{ lightsThr: number }> = ({ lightsThr }) => {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: { ...fogUniforms() },
+        vertexShader: `
+          varying vec3 vWorld;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorld = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vWorld;
+          ${GLSL_FOG}
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+          void main() {
+            vec2 p = vWorld.xz;
+            vec3 col = vec3(0.018, 0.026, 0.06);
+            vec2 cell = floor(p / 7.0);
+            float block = step(0.18, hash(cell));
+            vec2 w = floor(p * 1.3);
+            float win = step(0.9, hash(w + cell * 3.1)) * block;
+            float street = 1.0 - smoothstep(0.0, 0.6, min(abs(fract(p.x / 7.0) - 0.5), abs(fract(p.y / 7.0) - 0.5)) * 7.0 - 2.6);
+            col += vec3(1.0, 0.75, 0.42) * win * 0.55 * litAt(vWorld.z);
+            col += vec3(0.9, 0.62, 0.3) * street * 0.08 * litAt(vWorld.z);
+            col = applyFog(col, vWorld);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      }),
+    [],
+  );
+  mat.uniforms.uLightsThr.value = lightsThr;
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, -70]} material={mat}>
+      <planeGeometry args={[700, 700]} />
+    </mesh>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* カメラワーク（セクションごとに FOV・高さ・動きを差別化）               */
+/* ------------------------------------------------------------------ */
+export interface CamPose {
+  pos: [number, number, number];
+  look: [number, number, number];
+  fov: number;
+  roll: number;
+}
+
+export const camPose = (shot: Shot3D, t: number, vertical: boolean): CamPose => {
+  const d = t - shot.start;
+  const D = Math.max(1e-3, shot.end - shot.start);
+  const u = clamp01(d / D);
+  const e = easeInOut(u);
+  const pulse = beatPulse(t);
+  let pos: [number, number, number] = [0, 1.6, 8];
+  let look: [number, number, number] = [0, 1.4, -10];
+  let fov = 40;
+  let roll = 0;
+  const mode: CamMode = shot.cam;
+
+  switch (mode) {
+    case "introStill": // 無人の並木道・静かな望遠ロング
+      pos = [0.5 + Math.sin(t * 0.12) * 0.25, 1.75, 44 - d * 0.3];
+      look = [0, 2.7, -60];
+      fov = 27;
+      break;
+    case "introGlide": {
+      // ギターで前進ドリー滑走（濡れた石畳すれすれ → 目線の高さ）
+      const g = easeOut(u, 1.7);
+      const z = lerp(40, 5, g);
+      pos = [0.5 * (1 - g), lerp(0.9, 1.55, g), z];
+      look = [0, lerp(1.9, 2.2, g), z - 40];
+      fov = lerp(33, 40, g);
+      break;
+    }
+    case "treeDrift": {
+      // 並木の内側をゆっくり横移動しながら前進（前景の電飾が流れる）
+      pos = [lerp(3.6, 2.4, e), lerp(1.45, 1.7, e), 18 - d * 0.9];
+      look = [lerp(-1.2, 0.2, e), 2.4, -40];
+      fov = 34;
+      roll = lerp(0.012, -0.008, e);
+      break;
+    }
+    case "heartDolly": // 「不意に胸が鳴り出した」：鼓動に合わせたごく小さな前進
+      pos = [0.2, 1.4, 12 - d * 0.6 - pulse * 0.08];
+      look = [0, 2.3, -60];
+      fov = 36 - pulse * 0.9;
+      break;
+    case "avenueLowGlide": {
+      // 濡れた石畳すれすれのローアングル前進 → ゆっくり持ち上がる
+      pos = [lerp(-0.7, -0.15, e), lerp(0.32, 0.9, e), 26 - d * 1.1];
+      look = [0, lerp(2.4, 3.0, e), -80];
+      fov = lerp(42, 38, e);
+      roll = Math.sin(u * Math.PI) * 0.012;
+      break;
+    }
+    case "explosionCrane": {
+      // サビ爆発：地面すれすれから一気に東京タワー・星空へ駆け上がる
+      const g = easeOut(u, 1.6);
+      pos = [lerp(0.5, 0, g), lerp(0.22, 5.5, g * g), lerp(9, -8, g)];
+      look = [0, lerp(1.0, 20, g), lerp(-20, -178, g)];
+      fov = lerp(62, 46, g);
+      break;
+    }
+    case "skyMax":
+      pos = [0, lerp(1.4, 3, e), lerp(14, 8, e)];
+      look = [0, lerp(20, 105, e), lerp(-178, -120, e)];
+      fov = lerp(46, 64, e);
+      break;
+    case "skyTower":
+      pos = [0.3, 1.0 + u * 0.6, 12 - u * 3];
+      look = [0, lerp(24, 36, e), -178];
+      fov = 32;
+      break;
+    case "overheadA": // 俯瞰
+      pos = [-3 + u * 2, 17, 16 - u * 6];
+      look = [0, 0, -16 - u * 6];
+      fov = 46;
+      break;
+    case "cityCrane": // 街全体の高高度クレーン
+      pos = [0, lerp(2.5, 30, e), lerp(18, 30, e)];
+      look = [0, lerp(3, 10, e), lerp(-20, -150, e)];
+      fov = lerp(48, 52, e);
+      break;
+    case "bridgeTimelapse": // 固定の望遠。灯りが奥から順番に消える
+      pos = [0.2, 2.0, 24 - u * 1.5];
+      look = [0, 2.6, -40];
+      fov = 30;
+      break;
+    case "longCrane": {
+      // 地面スレスレ → 東京タワー → 星空まで切らずに駆け上がる長回し
+      pos = [0.3 * (1 - e), lerp(0.2, 15, Math.pow(e, 1.6)), lerp(9, -24, e)];
+      look = [0, lerp(0.9, 100, Math.pow(e, 1.5)), lerp(-2, -178, Math.pow(e, 0.7))];
+      fov = lerp(44, 58, e);
+      break;
+    }
+    case "outroPullBack": {
+      // 並木道からゆっくり後退しながら持ち上がる「引き」
+      pos = [0, lerp(1.5, 4.2, e), lerp(2, 20, e)];
+      look = [0, lerp(1.9, 3.2, e), -70];
+      fov = lerp(34, 40, e);
+      break;
+    }
+    case "endSky":
+      pos = [0, 1.6, 16 - e * 2];
+      look = [0, lerp(10, 36, e), -178];
+      fov = 44;
+      break;
+  }
+
+  if (vertical) fov = Math.min(100, fov * 1.3);
+  return { pos, look, fov, roll };
+};
+
+const CamRig: React.FC<{ pose: CamPose }> = ({ pose }) => {
+  const { camera } = useThree();
+  camera.position.set(...pose.pos);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(...pose.look);
+  if (pose.roll !== 0) camera.rotateZ(pose.roll);
+  if (camera instanceof THREE.PerspectiveCamera) {
+    camera.fov = pose.fov;
+    camera.near = 0.05;
+    camera.far = 400;
+    camera.updateProjectionMatrix();
+  }
+  return null;
+};
+
+/* ------------------------------------------------------------------ */
+/* メイン                                                               */
+/* ------------------------------------------------------------------ */
+export const FullScene3D: React.FC<{
+  shot: Shot3D;
+  t: number;
+  width: number;
+  height: number;
+  /** false のときは描画を空にして軽量化（2D キーフレームが完全不透明な区間） */
+  active: boolean;
+  vertical?: boolean;
+}> = ({ shot, t, width, height, active, vertical = false }) => {
+  const env = useEnvTextures();
+  const pulse = beatPulse(t);
+  const lightsThr = lightsThresholdAt(t);
+  const pose = camPose(shot, t, vertical);
+  const skyLit = lightsThr < -900 ? 1 : 1 - smoothstep(-150, 60, lightsThr) * 0.85;
+  const starBoost =
+    shot.cam === "skyMax" || shot.cam === "longCrane" || shot.cam === "endSky" || shot.cam === "explosionCrane"
+      ? 1.7
+      : shot.cam === "skyTower" || shot.cam === "bridgeTimelapse" || shot.cam === "cityCrane"
+        ? 1.45
+        : 1;
+
+  return (
+    <ThreeCanvas
+      width={width}
+      height={height}
+      flat
+      gl={{ antialias: true, preserveDrawingBuffer: true }}
+      camera={{ fov: 40, position: [0, 1.7, 7], near: 0.05, far: 400 }}
+    >
+      <color attach="background" args={["#050914"]} />
+      <CamRig pose={pose} />
+      <group visible={active}>
+        <WinterSky localSec={t} starBoost={starBoost} />
+        {env ? (
+          <>
+            <TokyoSkyline pulse={pulse} lit={skyLit} env={env} />
+            <CityCarpet lightsThr={lightsThr} />
+            <WetAvenueRoad localSec={t} pulse={pulse} lightsThr={lightsThr} env={env} />
+            <CityBuildings pulse={pulse} lightsThr={lightsThr} env={env} />
+            <IlluminationAvenue localSec={t} pulse={pulse} lightsThr={lightsThr} env={env} />
+          </>
+        ) : null}
+        <BokehParticles localSec={t} pulse={pulse} />
+        <RomanticSnowfall localSec={snowClock(t)} />
+      </group>
+    </ThreeCanvas>
+  );
+};

@@ -1,0 +1,727 @@
+=== Google Flow MV カット割り ===
+曲：二重面相.mp3　総時間：04:18.0　BPM：95　1小節：2.53秒
+画面比率：16:9　カット数：50
+画風・世界観：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡 / dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters
+雰囲気キーワード：ダークで不穏、ロック、ポップ、ミステリアス
+
+--- 構成 ---
+00:00.0 - 00:20.5  イントロ（イントロ）
+00:20.5 - 00:45.6  Aメロ（Aメロ）
+00:45.6 - 00:58.3  Bメロ（Bメロ）
+00:58.3 - 01:18.8  サビ（サビ）
+01:18.8 - 01:28.1  ポストサビ（サビ）
+01:28.1 - 01:53.7  Aメロ2（Aメロ）
+01:53.7 - 02:06.4  Bメロ2（Bメロ）
+02:06.4 - 02:28.7  サビ2（サビ）
+02:28.7 - 02:52.0  ブレイクダウン（間奏）
+02:52.0 - 03:24.8  ブリッジ（Cメロ）
+03:24.8 - 04:05.9  ラスサビ（サビ）
+04:05.9 - 04:18.0  アウトロ（アウトロ）
+
+--- 元画像 ---
+二重面相_KV.png：キービジュアル
+
+※ 開始フレーム＝Flow「フレームから動画（Frames to Video）」、素材＝「素材から動画（Ingredients to Video）」。Flowは1回8秒生成なので、タイムコードに合わせてトリムしてください。
+
+■ CUT 01｜00:00.0 - 00:06.7（6.7秒）｜イントロ
+歌詞：Dear God, / Did you mean to make me this way?
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物は呼吸・まばたきし、背景もやさしく揺れる ／ 暗闇からゆっくりフェードインし、全景のまま見せる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: characters breathe and blink, and the environment moves gently. Camera: a slow fade-in from darkness, holding the full wide frame, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: cool moonlit blue tones with a soft glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a quiet, atmospheric opening, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物は呼吸・まばたきし、背景もやさしく揺れる。カメラ：暗闇からゆっくりフェードインし、全景のまま見せる。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：月明かりのような青い光とやさしいグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：静かで余韻のある導入、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 02｜00:06.7 - 00:13.6（6.9秒）｜イントロ
+歌詞：Never mind,
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：髪・布・光がやわらかく動き、絵に命が吹き込まれる ／ ごくわずか（5%以内）にゆっくり押す
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: soft natural motion fills the picture as hair, cloth and light move gently. Camera: a very slow, subtle push-in (no more than 5 percent). Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: cool moonlit blue tones with a soft glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a quiet, atmospheric opening, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、髪・布・光がやわらかく動き、絵に命が吹き込まれる。カメラ：ごくわずか（5%以内）にゆっくり押す。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：月明かりのような青い光とやさしいグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：静かで余韻のある導入、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 03｜00:13.6 - 00:20.5（6.9秒）｜イントロ
+歌詞：I think I'll keep it anyway.
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物は呼吸・まばたきし、背景もやさしく揺れる ／ ゆるやかな横パン
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: characters breathe and blink, and the environment moves gently. Camera: a gentle lateral pan, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: dreamy bokeh highlights in the background, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a quiet, atmospheric opening, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物は呼吸・まばたきし、背景もやさしく揺れる。カメラ：ゆるやかな横パン。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：背景に夢のような玉ボケ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：静かで余韻のある導入、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 04｜00:20.5 - 00:26.9（6.4秒）｜Aメロ
+歌詞：いい子の顔なら　もう覚えた / 笑う角度も　お辞儀の深さも / 鏡の前で微笑む私
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が表情豊かに動き、背景も自然にアニメーションする ／ 被写体を追うなめらかなトラッキング
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move expressively and the background animates naturally. Visual motifs from the lyrics: a mirror. Camera: a smooth tracking shot following the subject. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: cinematic contrast lighting with volumetric light rays, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が表情豊かに動き、背景も自然にアニメーションする。歌詞のモチーフ：鏡。カメラ：被写体を追うなめらかなトラッキング。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：光芒が差し込むシネマティックなコントラスト、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 05｜00:26.9 - 00:33.2（6.3秒）｜Aメロ
+歌詞：鏡の奥で舌を出す私 / 白く塗って　黒を隠して
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物がその場面を演じ、周囲の環境もそれに呼応して動く ／ 自然に揺れる手持ちでの追従
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters act out the moment while the environment reacts around them. Visual motifs from the lyrics: a mirror. Camera: a gentle handheld follow with natural sway, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: colorful bokeh with slowly shifting hues, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物がその場面を演じ、周囲の環境もそれに呼応して動く。歌詞のモチーフ：鏡。カメラ：自然に揺れる手持ちでの追従。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：色がゆっくり移り変わるカラフルな玉ボケ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 06｜00:33.2 - 00:39.5（6.3秒）｜Aメロ
+歌詞：綺麗な言葉で蓋をして / はみ出した色を指差して / 「それは間違い」と君は笑う
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 画面全体を見せたまま、なめらかに横へスライド
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a smooth lateral slide across the frame, keeping the whole image in view. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：画面全体を見せたまま、なめらかに横へスライド。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 07｜00:39.5 - 00:45.6（6.1秒）｜Aメロ
+歌詞：Oh, how beautiful. / Oh, how typical.
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が表情豊かに動き、背景も自然にアニメーションする ／ 引きのまま左右にゆっくり揺れる視差
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move expressively and the background animates naturally. Camera: a slow left-right parallax sway while staying wide. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: cinematic contrast lighting with volumetric light rays, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が表情豊かに動き、背景も自然にアニメーションする。カメラ：引きのまま左右にゆっくり揺れる視差。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：光芒が差し込むシネマティックなコントラスト、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 08｜00:45.6 - 00:52.1（6.5秒）｜Bメロ
+歌詞：Correct me, reject me / Erase me, replace me / 愛も正義もお好きなように / Perfect, perfect, perfect lie
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 寄らずに、引きのままビートに合わせて激しく揺れる手持ち
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: an energetic beat-synced handheld shake at the same wide framing, with no push-in. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: rising anticipation and building tension, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：寄らずに、引きのままビートに合わせて激しく揺れる手持ち。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：高まっていく期待感と緊張、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 09｜00:52.1 - 00:58.3（6.2秒）｜Bメロ
+歌詞：誰のための Paradise? / Tell me, tell me, / Who am I?
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物がその場面を演じ、周囲の環境もそれに呼応して動く ／ 次のセクションへ向けて、ごくわずか（5%以内）に押していく
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters act out the moment while the environment reacts around them. Camera: a very slow, subtle push-in (no more than 5 percent) that builds tension toward the next section. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: colorful bokeh with slowly shifting hues, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: rising anticipation and building tension, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物がその場面を演じ、周囲の環境もそれに呼応して動く。カメラ：次のセクションへ向けて、ごくわずか（5%以内）に押していく。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：色がゆっくり移り変わるカラフルな玉ボケ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：高まっていく期待感と緊張、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 10｜00:58.3 - 01:03.5（5.2秒）｜サビ
+歌詞：White, black, right, wrong / Pick a box and play along / Saint, sin, fake, real / Who gets to tell me what to feel?
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画角を変えずに、光輪の方へゆっくり上へ流れる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a slow upward drift of the frame toward the halo, at the same framing, starting right on the downbeat, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画角を変えずに、光輪の方へゆっくり上へ流れる（ビート頭で動き出す）。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 11｜01:03.5 - 01:08.6（5.1秒）｜サビ
+歌詞：I'm the color you can't define / A little misprint in your grand design / If I'm the flaw in your masterpiece
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画面全体を見せたまま、なめらかに横へスライド
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a smooth lateral slide across the frame, keeping the whole image in view. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画面全体を見せたまま、なめらかに横へスライド。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 12｜01:08.6 - 01:13.6（5.1秒）｜サビ
+歌詞：Don't fix me, don't fix me / Let me be / Oh-oh-oh
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 寄らずに、引きのままビートに合わせて激しく揺れる手持ち
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: an energetic beat-synced handheld shake at the same wide framing, with no push-in. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：寄らずに、引きのままビートに合わせて激しく揺れる手持ち。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 13｜01:13.6 - 01:18.8（5.2秒）｜サビ
+歌詞：I'm beautifully wrong / Oh-oh-oh / That's where I belong
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 寄らずに、ビートで画面がガツンと揺れて白くフラッシュ
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a hard camera jolt with a white flash on the beat, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：寄らずに、ビートで画面がガツンと揺れて白くフラッシュ。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 14｜01:18.8 - 01:23.7（4.9秒）｜ポストサビ
+歌詞：God made a typo / God made a typo / And here I am
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画面全体を見せたまま、なめらかに横へスライド
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a smooth lateral slide across the frame, keeping the whole image in view, starting right on the downbeat. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画面全体を見せたまま、なめらかに横へスライド（ビート頭で動き出す）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 15｜01:23.7 - 01:28.1（4.4秒）｜ポストサビ
+歌詞：God made a typo / I made it art
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画角を変えずに、光輪の方へゆっくり上へ流れる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a slow upward drift of the frame toward the halo, at the same framing. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画角を変えずに、光輪の方へゆっくり上へ流れる。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 16｜01:28.1 - 01:33.2（5.1秒）｜Aメロ2
+歌詞：天使の輪っかに値札がついて / いいねの数だけ光るらしい
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Visual motifs from the lyrics: light. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。歌詞のモチーフ：光。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 17｜01:33.2 - 01:38.2（5.1秒）｜Aメロ2
+歌詞：善人ごっこは順番待ちで / 悪人役だけ空いている
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 引きのまま左右に素早く揺れる視差
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Visual motifs from the lyrics: the open sky. Camera: a quick left-right parallax sway while staying wide. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。歌詞のモチーフ：空。カメラ：引きのまま左右に素早く揺れる視差。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 18｜01:38.2 - 01:43.3（5.1秒）｜Aメロ2
+歌詞：あらまあ　なんて素敵な世界 / みんな違って　みんな同じ
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 画角を変えずに、光輪の方へゆっくり上へ流れる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Visual motifs from the lyrics: the wide world. Camera: a slow upward drift of the frame toward the halo, at the same framing, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。歌詞のモチーフ：世界。カメラ：画角を変えずに、光輪の方へゆっくり上へ流れる。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 19｜01:43.3 - 01:48.4（5.1秒）｜Aメロ2
+歌詞：自由に生きろと言いながら / 自由の形まで決めている
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 20｜01:48.4 - 01:53.7（5.3秒）｜Aメロ2
+歌詞：Oh, how wonderful. / Oh, how fictional.
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物がその場面を演じ、周囲の環境もそれに呼応して動く ／ 画角を変えずに、光輪の方へゆっくり上へ流れる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters act out the moment while the environment reacts around them. Camera: a slow upward drift of the frame toward the halo, at the same framing. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: backlight creating a glowing silhouette edge, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: an intimate storytelling moment, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物がその場面を演じ、周囲の環境もそれに呼応して動く。カメラ：画角を変えずに、光輪の方へゆっくり上へ流れる。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：逆光で輪郭が光るシルエット、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語を語る親密なムード、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 21｜01:53.7 - 02:00.4（6.7秒）｜Bメロ2
+歌詞：Correct me, reject me / Erase me, replace me / お手本通りに生きたくない / Perfect, perfect, perfect lie
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: rising anticipation and building tension, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：高まっていく期待感と緊張、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 22｜02:00.4 - 02:06.4（6.0秒）｜Bメロ2
+歌詞：誰が描いた Paradise? / Tell me, tell me, / Who am I?
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物がその場面を演じ、周囲の環境もそれに呼応して動く ／ 次のセクションへ向けて、ごくわずか（5%以内）に押していく
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters act out the moment while the environment reacts around them. Camera: a very slow, subtle push-in (no more than 5 percent) that builds tension toward the next section. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: backlight creating a glowing silhouette edge, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: rising anticipation and building tension, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物がその場面を演じ、周囲の環境もそれに呼応して動く。カメラ：次のセクションへ向けて、ごくわずか（5%以内）に押していく。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：逆光で輪郭が光るシルエット、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：高まっていく期待感と緊張、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 23｜02:06.4 - 02:11.1（4.7秒）｜サビ2
+歌詞：White, black, right, wrong / Pick a box and play along / Saint, sin, fake, real
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画面全体を見せたまま、なめらかに横へスライド
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a smooth lateral slide across the frame, keeping the whole image in view, starting right on the downbeat, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画面全体を見せたまま、なめらかに横へスライド（ビート頭で動き出す）。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 24｜02:11.1 - 02:15.5（4.4秒）｜サビ2
+歌詞：Who gets to tell me what to feel? / I'm the color you can't define / A little misprint in your grand design
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 25｜02:15.5 - 02:19.9（4.4秒）｜サビ2
+歌詞：If I'm the flaw in your masterpiece / Don't fix me, don't fix me
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 引きのまま左右に素早く揺れる視差
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a quick left-right parallax sway while staying wide. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：引きのまま左右に素早く揺れる視差。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 26｜02:19.9 - 02:24.4（4.4秒）｜サビ2
+歌詞：Let me be / Oh-oh-oh / I'm beautifully wrong
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画角を変えずに、光輪の方へゆっくり上へ流れる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a slow upward drift of the frame toward the halo, at the same framing. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画角を変えずに、光輪の方へゆっくり上へ流れる。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 27｜02:24.4 - 02:28.7（4.3秒）｜サビ2
+歌詞：Oh-oh-oh / That's where I belong
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 寄らずに、引きのままビートに合わせて激しく揺れる手持ち
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: an energetic beat-synced handheld shake at the same wide framing, with no push-in. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：寄らずに、引きのままビートに合わせて激しく揺れる手持ち。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 28｜02:28.7 - 02:33.2（4.5秒）｜ブレイクダウン
+歌詞：不良品　規格外 / 想定外　論外 / 例外　例外 / So fucking what?
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a stylish instrumental visual break, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：映像美で魅せるインストパート、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 29｜02:33.2 - 02:38.2（5.1秒）｜ブレイクダウン
+歌詞：表裏　善悪 / 純白　漆黒 / 聖人　悪党 / Two-faced? Damn right.
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 寄らずに、引きのままビートに合わせて激しく揺れる手持ち
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: an energetic beat-synced handheld shake at the same wide framing, with no push-in. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a stylish instrumental visual break, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：寄らずに、引きのままビートに合わせて激しく揺れる手持ち。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：映像美で魅せるインストパート、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 30｜02:38.2 - 02:42.7（4.4秒）｜ブレイクダウン
+歌詞：Which one's real? / Which one's fake? / Both are mine / Make no mistake
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a stylish instrumental visual break, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：映像美で魅せるインストパート、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 31｜02:42.7 - 02:47.1（4.4秒）｜ブレイクダウン
+歌詞：No permission / No correction / No salvation / No perfection
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 引きのまま左右に素早く揺れる視差
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick left-right parallax sway while staying wide, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a stylish instrumental visual break, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：引きのまま左右に素早く揺れる視差。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：映像美で魅せるインストパート、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 32｜02:47.1 - 02:52.0（4.9秒）｜ブレイクダウン
+歌詞：I'm not broken / I'm not holy / I'm not yours / You don't own me
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 画角を変えずに、光輪の方へゆっくり上へ流れる
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a slow upward drift of the frame toward the halo, at the same framing. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a stylish instrumental visual break, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：画角を変えずに、光輪の方へゆっくり上へ流れる。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：映像美で魅せるインストパート、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 33｜02:52.0 - 02:57.2（5.2秒）｜ブリッジ
+歌詞：もしも神様がいるのなら / ひとつだけ聞いてもいいですか？
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が表情豊かに動き、背景も自然にアニメーションする ／ 自然に揺れる手持ちでの追従
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move expressively and the background animates naturally. Camera: a gentle handheld follow with natural sway. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: backlight creating a glowing silhouette edge, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a reflective turning point in the story, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が表情豊かに動き、背景も自然にアニメーションする。カメラ：自然に揺れる手持ちでの追従。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：逆光で輪郭が光るシルエット、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語の転換点となる内省的な場面、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 34｜02:57.2 - 03:02.9（5.7秒）｜ブリッジ
+歌詞：誰かを愛するこの私も / 誰かを憎むこの私も
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が表情豊かに動き、背景も自然にアニメーションする ／ 被写体を追うなめらかなトラッキング
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move expressively and the background animates naturally. Camera: a smooth tracking shot following the subject, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: cinematic contrast lighting with volumetric light rays, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a reflective turning point in the story, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が表情豊かに動き、背景も自然にアニメーションする。カメラ：被写体を追うなめらかなトラッキング。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：光芒が差し込むシネマティックなコントラスト、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語の転換点となる内省的な場面、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 35｜03:02.9 - 03:08.6（5.7秒）｜ブリッジ
+歌詞：こんなに綺麗な間違いを
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a reflective turning point in the story, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語の転換点となる内省的な場面、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 36｜03:08.6 - 03:13.6（5.1秒）｜ブリッジ
+歌詞：どうして消さなきゃいけないの？ / Maybe heaven has no room for me
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 画面全体を見せたまま、なめらかに横へスライド
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a smooth lateral slide across the frame, keeping the whole image in view. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a reflective turning point in the story, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：画面全体を見せたまま、なめらかに横へスライド。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語の転換点となる内省的な場面、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 37｜03:13.6 - 03:19.3（5.7秒）｜ブリッジ
+歌詞：Maybe that's exactly how it should be / I don't need a pair of perfect wings
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 寄らずに、ビートで画面がガツンと揺れて白くフラッシュ
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a hard camera jolt with a white flash on the beat, with no zoom, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a reflective turning point in the story, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：寄らずに、ビートで画面がガツンと揺れて白くフラッシュ。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語の転換点となる内省的な場面、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 38｜03:19.3 - 03:24.8（5.5秒）｜ブリッジ
+歌詞：I just wanna feel everything
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a reflective turning point in the story, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：物語の転換点となる内省的な場面、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 39｜03:24.8 - 03:28.8（4.0秒）｜ラスサビ
+歌詞：White, black, right, wrong / Never cared where I belong
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 引きのまま左右に素早く揺れる視差
+※ 短いカットです。前後のカットとつなげてもOK
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a quick left-right parallax sway while staying wide, starting right on the downbeat. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：引きのまま左右に素早く揺れる視差（ビート頭で動き出す）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 40｜03:28.8 - 03:33.2（4.4秒）｜ラスサビ
+歌詞：Saint, sin, fake, real
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 同じ引きの画角のまま素早く横に振る（寄らない）
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick lateral whip pan that stays at the same wide framing, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：同じ引きの画角のまま素早く横に振る（寄らない）。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 41｜03:33.2 - 03:37.0（3.8秒）｜ラスサビ
+歌詞：Only I decide what I feel / I'm the color you can't define
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画面全体を見せたまま、なめらかに横へスライド
+※ 短いカットです。前後のカットとつなげてもOK
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a smooth lateral slide across the frame, keeping the whole image in view, accelerating as the music builds. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画面全体を見せたまま、なめらかに横へスライド。音の盛り上がりに合わせて加速。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 42｜03:37.0 - 03:41.4（4.4秒）｜ラスサビ
+歌詞：A little misprint in your grand design
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 寄らずに、引きのままビートに合わせて激しく揺れる手持ち
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: an energetic beat-synced handheld shake at the same wide framing, with no push-in. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: an explosive backlight with a dramatic glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：寄らずに、引きのままビートに合わせて激しく揺れる手持ち。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：爆発的な逆光と劇的なグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 43｜03:41.4 - 03:45.2（3.8秒）｜ラスサビ
+歌詞：If I'm the flaw in your masterpiece / Don't fix me, don't fix me
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 画面全体を見せたまま、なめらかに横へスライド
+※ 短いカットです。前後のカットとつなげてもOK
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a smooth lateral slide across the frame, keeping the whole image in view. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：画面全体を見せたまま、なめらかに横へスライド。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 44｜03:45.2 - 03:49.6（4.4秒）｜ラスサビ
+歌詞：Let me be
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 引きのまま左右に素早く揺れる視差
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a quick left-right parallax sway while staying wide. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：引きのまま左右に素早く揺れる視差。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 45｜03:49.6 - 03:53.4（3.8秒）｜ラスサビ
+歌詞：Let every color bleed through the lines / Let every mistake come alive
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物が大胆に動き、光と粒子が渦を巻く ／ 画面全体を見せたまま、なめらかに横へスライド
+※ 短いカットです。前後のカットとつなげてもOK
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: the characters move boldly while light and particles swirl around them. Camera: a smooth lateral slide across the frame, keeping the whole image in view. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: pulsing lights and lens flares synced to the beat, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物が大胆に動き、光と粒子が渦を巻く。カメラ：画面全体を見せたまま、なめらかに横へスライド。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ビートに同期して脈打つ光とレンズフレア、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 46｜03:53.4 - 03:57.8（4.4秒）｜ラスサビ
+歌詞：I'd rather be wrong in a world of my own
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 寄らずに、ビートで画面がガツンと揺れて白くフラッシュ
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a hard camera jolt with a white flash on the beat, with no zoom. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：寄らずに、ビートで画面がガツンと揺れて白くフラッシュ。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 47｜03:57.8 - 04:01.6（3.8秒）｜ラスサビ
+歌詞：Than perfectly right in a life not my own / I'm beautifully wrong
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 引きのまま左右に素早く揺れる視差
+※ 短いカットです。前後のカットとつなげてもOK
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a quick left-right parallax sway while staying wide. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：引きのまま左右に素早く揺れる視差。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 48｜04:01.6 - 04:05.9（4.3秒）｜ラスサビ
+歌詞：That's where I belong
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：画面内のすべてが一斉に動き出す爆発的なクライマックス ／ 画面全体を見せたまま、なめらかに横へスライド
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: everything in the picture moves at once in an explosive, climactic moment. Camera: a smooth lateral slide across the frame, keeping the whole image in view. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: strobing flashes, vivid saturated colors and light leaks, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a euphoric, emotional climax, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、画面内のすべてが一斉に動き出す爆発的なクライマックス。カメラ：画面全体を見せたまま、なめらかに横へスライド。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：ストロボのような明滅、鮮やかな色、光漏れ、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：感情が一気にあふれるクライマックス、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 49｜04:05.9 - 04:11.7（5.8秒）｜アウトロ
+歌詞：Dear God, / Your perfect world looks incomplete / God made a typo
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物は呼吸・まばたきし、背景もやさしく揺れる ／ ほぼ固定、わずかに視差が動く静かなショット
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: characters breathe and blink, and the environment moves gently. Camera: an almost static shot with subtle parallax drift. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: cool moonlit blue tones with a soft glow, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a lingering, gentle ending, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物は呼吸・まばたきし、背景もやさしく揺れる。カメラ：ほぼ固定、わずかに視差が動く静かなショット。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：月明かりのような青い光とやさしいグロー、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：余韻を残すエンディング、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。
+
+------------------------------------------------
+
+■ CUT 50｜04:11.7 - 04:18.0（6.3秒）｜アウトロ
+歌詞：I made it art / Don't fix me.
+素材：二重面相_KV.png［KV］：開始フレーム
+Flow：「フレームから動画（Frames to Video）」→ 開始フレームに 二重面相_KV.png
+演出：人物は呼吸・まばたきし、背景もやさしく揺れる ／ ゆっくり引いていき
+
+[動画プロンプト EN]
+Animate this image as a music video shot. The picture comes to life: characters breathe and blink, and the environment moves gently. Camera: a slow pull-back (dolly-out) as the scene gently fades to black. Keep the full wide framing of the original image; never zoom in or crop closer. Lighting: warm golden-hour sunlight with long soft shadows, low-key lighting with deep shadows. Motion: rhythmic movement in time with the 95 BPM beat. Mood: a lingering, gentle ending, dark and moody, rock band energy, catchy pop, mysterious, deep bass groove. Style: dark semi-realistic collage art, distressed vintage vinyl record sleeve texture, risograph print with misregistered ink layers, heavy film grain, scratches and fold creases, strictly limited palette of black, charcoal grey and hot neon pink only, pink used only as an accent for the hidden second self, a woman with a thin white halo and huge torn black wings, one face like a cracked white plaster statue, one face in hot pink, high contrast, moody, no text, no letters; keep the original composition, character design, colors and art style of the image. No on-screen text, no subtitles, no logos.
+
+[動画プロンプト JP]
+この画像をMVの1カットとして動かす。絵全体が動き出し、人物は呼吸・まばたきし、背景もやさしく揺れる。カメラ：ゆっくり引いていき（ドリーアウト）、静かに暗転。元画像の引きの画角を保ち、寄ったり切り抜いたりしない。光：夕方の金色の光と長くやわらかな影、深い影のローキーライティング。動き：BPM95のビートに乗ったリズミカルな動き。雰囲気：余韻を残すエンディング、ダークで不穏、ロック、ポップ、ミステリアス。画風：古いレコードジャケット風のコラージュ、リソグラフ印刷、フィルムの粒子感、擦れた紙。黒・チャコールグレー・ホットピンクの3色だけ。半写実の女性、天使の光輪、黒い翼、白い石膏像の顔、鏡（元画像の構図・キャラクターデザイン・色・画風を保つ）。文字・字幕・ロゴは入れない。

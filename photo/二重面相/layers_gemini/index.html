@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二重面相 ｜ レイヤー確認</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141315;color:#eeeae5;font:14px/1.6 "Yu Gothic UI",sans-serif;--pink:#ff71ac}
+main{max-width:1230px;margin:auto;padding:20px 3vw}header,nav,.row,footer,.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.meta{justify-content:space-between}h1{font:700 28px "Yu Mincho",serif;letter-spacing:.16em;margin:0}small,.meta,footer{font:12px/1.6 monospace;color:#bdb7bc}header{padding-bottom:14px;border-bottom:1px solid #413b3e}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--pink)}button{font:inherit;color:inherit;background:#272428;border:1px solid #494349;padding:5px 12px;cursor:pointer;border-radius:4px}button:hover,.row:hover{background:#373237}button[aria-pressed=true]{background:var(--pink);color:#171017;border-color:var(--pink)}nav{margin:16px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px}.left{position:sticky;top:12px;align-self:start}.art{position:relative;margin:auto;width:min(100%,max(360px,100vh - 210px));aspect-ratio:1;background:repeating-conic-gradient(#686469 0 25%,#767277 25% 50%) 0/24px 24px}
+.art img{position:absolute;width:100%;inset:0}.meta{padding-top:9px}h2{font-size:13px;color:var(--pink);margin:0 0 6px;letter-spacing:.1em}section+section{margin-top:14px}.row{flex-wrap:nowrap;border-bottom:1px solid #302d31;gap:6px;min-height:35px}.row label{cursor:pointer;display:flex;gap:8px;align-items:center;flex:1}.row button,.row a{font:12px sans-serif;padding:4px 6px;color:#cdc6c9}.row a{text-decoration:none}.row a:hover{color:var(--pink)}input{accent-color:var(--pink);width:16px;height:16px}input:checked+span{color:#fff}label span{color:#bdb7bc}
+p{font-size:13px;color:#c3bbc0;margin:10px 0}footer{margin-top:20px;padding-top:10px;border-top:1px solid #413b3e}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:18px}.left{position:static}.art{width:100%}main{padding:15px}.row{min-height:42px}}
+</style>
+<main>
+<header><h1>二重面相</h1><small>2048 × 2048　/　20 FILES</small><a href="二重面相.psd" download>レイヤー付き PSD ↓</a></header>
+<nav id="presets" aria-label="表示切替"></nav>
+<div class="grid"><div class="left">
+<div class="art" id="art"></div>
+<div class="meta"><span id="status" aria-live="polite"></span><a href="../二重面相_KV.png" target="_blank">原画を開く ↗</a></div>
+<p>「分割」は顔と翼を個別に、「一体」は結合済みの素材で表示します。顔と首の境目や肩の形は完成見本と少し異なります。ピンクの胴体には首も含まれます。</p>
+<p>枠・文字は背景と一体です。背景を切り替えても紙の傷は残ります。</p>
+</div><div id="controls"></div></div>
+<footer><span>二重面相　/　素材確認</span><a href="sources.csv" download>元ファイル対応表 CSV ↓</a></footer>
+</main>
+<script>
+const files=["01_background.jpeg","02_wing_left.png","03_wing_right.png","04_black_body.png","alternates/face_pink_with_halo.png","05_white_face.png","06_white_neck.png","07_pink_face.png","08_pink_neck.png","09_pink_body.png","10_pink_paint.png","11_face_shadow.png","12_halo.png",null,"alternates/background_with_frame.jpeg","alternates/wings_pair.png","alternates/halo_soft.png","alternates/body_pair.png","alternates/face_pair.png","references/16_with_halo.jpeg","references/17_no_halo.jpeg"];
+const labels=["背景（枠なし）","左翼","右翼","黒い胴体","顔・輪・ピンクの絵の具","白い顔","黒い首","ピンクの顔","ピンクの首","ピンクの胴体（首込み）","ピンクのインク","顔から胴体の影","輪",null,"背景（枠・文字あり）","両翼一体","輪（薄め）","胴体一体","二つの顔と首","完成見本・輪あり","完成見本・輪なし"];
+const order=[0,14,15,1,2,9,3,17,8,6,7,5,18,11,10,4,16,12,19,20];
+const initial=[14,1,2,9,3,8,6,7,5,11,12];
+const sets={'分割':initial,'一体':[14,15,17,18,16],'枠なし':initial.map(i=>i===14?0:i),'枠・輪なし':initial.filter(i=>i!==12).map(i=>i===14?0:i),'完成見本・輪あり':[19],'完成見本・輪なし':[20],'全てオフ':[]};
+const images={},checks={},buttons={},statusText=document.getElementById('status');
+const make=(parent,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
+const loaded=new Set();
+for(const i of order){
+ const img=images[i]=make(document.getElementById('art'),'img');
+ img.hidden=true;img.alt=labels[i];img.onload=()=>{loaded.add(i);document.body.dataset.loaded=loaded.size};
+ img.onerror=()=>{statusText.textContent=files[i]+' の読み込みに失敗しました'};img.src=files[i];
+}
+function show(ids,name){
+ for(const i of order){checks[i].checked=ids.includes(i);images[i].hidden=!checks[i].checked}
+ for(const [key,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(key===name));
+ statusText.textContent=name+'　/　表示 '+ids.length+' 枚';
+}
+for(const [key,ids] of Object.entries(sets)){
+ const b=buttons[key]=make(document.getElementById('presets'),'button',key);
+ b.onclick=()=>show(ids,key)
+}
+for(const [title,list] of [['個別素材',[12,10,11,5,7,6,8,3,9,2,1,0]],['差し替え素材',[16,4,18,17,15,14]],['完成見本',[19,20]]]){
+ const group=make(document.getElementById('controls'),'section');make(group,'h2',title);
+ for(const i of list){
+  const row=make(group,'div');row.className='row';
+  const lab=make(row,'label'),c=checks[i]=make(lab,'input');c.type='checkbox';make(lab,'span',labels[i]);
+  c.onchange=()=>{
+   if(c.checked){
+    if(i>=19){show([i],labels[i]);return}
+    for(const j of [19,20])checks[j].checked=false;
+    for(const pair of [[0,14],[12,16],[1,15],[2,15],[3,17],[9,17],[5,18],[6,18],[7,18],[8,18]]){
+     if(pair.includes(i)) checks[pair.find(j=>j!==i)].checked=false
+    }
+   }
+   show(order.filter(j=>checks[j].checked),'カスタム')
+  };
+  const solo=make(row,'button','単独');solo.onclick=()=>show([i],labels[i]);
+  const a=make(row,'a','開く ↗');a.title=files[i];a.href=files[i];a.target='_blank'
+ }
+}
+show(initial,'分割')
+</script>
+</html>

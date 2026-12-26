@@ -1,0 +1,33 @@
+Suno 設定：言の葉葬（琴入り版）
+==============================
+歌詞は lyrics/言の葉葬.txt（言の葉葬２の歌詞に、琴の指示をタグで足したもの。歌詞本文は変えていない）。
+元にした音源：Downloads/言の葉葬２.wav（Suno id=7f3bfd02-3de3-4e28-8179-ba72ce8a4d38、6:04）
+
+■ Title
+言の葉葬
+
+■ Style of Music（新規生成用）
+Japanese industrial metal, wa-metal fusion, mid-tempo stomping mechanical groove, downtuned abrasive guitars, filthy distorted bass, traditional Japanese koto (plucked 13-string zither) as lead instrument, miyako-bushi pentatonic scale, koto string bends and tremolo, clean koto cutting through heavy guitars, dark ambient noise, female vocals from sinister smoky low to powerful melancholic clean, dramatic silences, cinematic, emotional climax
+
+■ Style of Music（Cover 用。メロディは残して音色だけ足すとき）
+industrial metal with prominent traditional Japanese koto, koto doubling vocal melody, koto ostinato in pre-chorus, solo koto intro, bridge and outro, miyako-bushi scale, heavy downtuned guitars, female vocals
+
+■ Exclude Styles
+chinese guzheng, erhu, shamisen, flute, EDM, pop punk
+
+■ 琴を入れる場所（狙い）
+- Intro：琴ソロで始めて、ドラムループと歪みベースが割り込む → 「和」から「機械」への落差
+- Pre-Chorus（ゆらり／くるり）：琴の同じ音型の繰り返し（オスティナート）で催眠感
+- 半拍の無音：琴を一音だけ、音を押し上げる（押し手）→ サビへの合図
+- サビ：琴がボーカルのメロディをなぞる
+- Instrumental Break：ギターの代わりに琴ソロ
+- Bridge：声と琴だけ（いちばん効く場所）
+- Outro：琴だけ残して一音で終わる
+
+■ 生成ログ
+- take1：
+- take2：
+
+■ 採用
+- 採用テイク：
+- 置き場所：music/言の葉葬.wav（と .mp3）

@@ -6,6 +6,7 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.379",
     "@remotion/google-fonts": "4.0.379",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.379",
+    "@remotion/install-whisper-cpp": "^4.0.379",
     "@types/react": "19.0.0",
     "@types/three": "^0.187.0",
     "@types/web": "0.0.166",

@@ -1,0 +1,28 @@
+Suno 設定テンプレート
+=====================
+曲ごとに `lyrics/<曲名>_Suno設定.txt` としてコピーして使う。
+歌詞（Suno の Lyrics 欄にそのまま貼るもの）は `lyrics/<曲名>.txt` に置く。
+[Verse 1 - 歌い方の指示] のようなメタタグ入りで書く（`lyrics/白.txt` が見本）。
+
+■ Title（Suno の Song Title 欄）
+
+
+■ Style of Music（1000文字以内・英語。ジャンル／テンポ／声／楽器／ムード）
+
+
+■ Exclude Styles（入れたくない要素）
+
+
+■ 設定メモ
+- モデル：
+- Weirdness / Style Influence：
+- 狙う尺：
+- ボーカル：
+
+■ 生成ログ（テイクごとに一行。良かった点・ダメだった点）
+- take1：
+- take2：
+
+■ 採用
+- 採用テイク：
+- 置き場所：music/<曲名>.wav（mp3 も落とすなら music/<曲名>.mp3）
